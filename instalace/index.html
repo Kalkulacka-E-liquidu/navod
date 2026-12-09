@@ -1,1 +1,92 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulačka E-liquidů – instalace do telefonu</title>
+<meta name="description" content="Jak přidat Kalkulačku E-liquidů na plochu iPhonu nebo Androidu – krok za krokem, bez obchodu s aplikacemi.">
+<meta name="theme-color" content="#050b17">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Kalkulačka E-liquidů – instalace do telefonu">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/icon-192.png">
+<link rel="canonical" href="https://kalkulacka-e-liquidu.github.io/navod/instalace/">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
 
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="Kalkulačka E-liquidů 2.6">
+      <img src="assets/img/logo-drop.webp" alt="" width="40" height="48">
+      <span class="brand-t">Kalkulačka <em>E-liquidů</em></span>
+      <span class="ver">2.6</span>
+    </a>
+    <div class="guide-lab">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      <div><strong id="guideT"></strong><small id="guideS"></small></div>
+    </div>
+    <div class="lang" id="langWrap">
+      <button id="langBtn" class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
+      <ul id="langMenu" class="lang-menu" role="listbox"></ul>
+    </div>
+  </div>
+</header>
+
+<div class="wrap backbar"><a id="backMan" href="../"></a></div>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-txt">
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub" class="sub"></p>
+      <div class="cta">
+        <a id="openApp" class="btn primary" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span></span></a>
+        <button id="copyBtn" class="btn ghost" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span></span></button>
+      </div>
+      <p class="addr"><code>kalkulacka-e-liquidu-web.onrender.com</code></p>
+    </div>
+    <aside class="qr-card">
+      <img id="qrImg" alt="QR" width="132" height="132">
+      <div><strong id="qrT"></strong><p id="qrD"></p></div>
+    </aside>
+    <img class="deco" src="assets/img/deco-bottle.webp" alt="" aria-hidden="true" width="287" height="300">
+  </section>
+
+  <section class="guide wrap" id="guide">
+    <div class="tabs" id="tabs" role="tablist">
+      <button id="tabIos" class="tab" role="tab" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span></span></button>
+      <button id="tabAnd" class="tab" role="tab" type="button"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5a5.6 5.6 0 0 0-11.2 0zM6.4 10.5v6a1 1 0 0 0 1 1h.9v3a1.2 1.2 0 0 0 2.4 0v-3h2.6v3a1.2 1.2 0 0 0 2.4 0v-3h.9a1 1 0 0 0 1-1v-6zM4.3 10.5a1.2 1.2 0 0 0-1.2 1.2v4a1.2 1.2 0 0 0 2.4 0v-4a1.2 1.2 0 0 0-1.2-1.2zm15.4 0a1.2 1.2 0 0 0-1.2 1.2v4a1.2 1.2 0 0 0 2.4 0v-4a1.2 1.2 0 0 0-1.2-1.2z"/></svg><span></span></button>
+    </div>
+    <div class="head">
+      <h2 id="stepsHead"></h2>
+      <span class="chip" id="timeChip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></span>
+    </div>
+    <div id="steps" class="steps"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="tip-card">
+      <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+      <div><h2 id="tipT"></h2><ul id="tipList"></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap"><ul class="benefits" id="benefits"></ul></section>
+
+  <section class="wrap faq-sec">
+    <h2 id="faqT"></h2>
+    <div id="faq" class="faq"></div>
+  </section>
+</main>
+
+<footer class="wrap foot"><span id="footT"></span><span id="footLegal"></span></footer>
+
+<noscript><p class="nojs">Pro zobrazení průvodce zapněte JavaScript. / Please enable JavaScript to view this guide.</p></noscript>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
