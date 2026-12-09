@@ -13,12 +13,12 @@
     es: '<rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/>'
   };
   var S = {
-    cs: { menu: "Menu", contents: "Obsah kapitoly", chapters: "Kapitoly", next: "Další kapitola", prev: "Předchozí kapitola", home: "Návod", open: "Otevřít aplikaci", pdf: "Stáhnout návod (PDF)", all: "Celý návod na jedné stránce", disc: "Právní upozornění", discT: "Kalkulačka slouží jako pomůcka. Autor nenese odpovědnost za způsob míchání, za škody ani za chybné výpočty – podrobně v kapitole Právní upozornění.", age: "Pouze pro osoby starší 18 let.", contact: "Kontakt", top: "Nahoru", doc: "Kalkulačka E-liquidů 2.6 – návod", cover: "Uživatelský návod", ver: "Verze 2.6", tap: "Kliknutím obrázek zvětšíte" },
-    en: { menu: "Menu", contents: "On this page", chapters: "Chapters", next: "Next chapter", prev: "Previous chapter", home: "Manual", open: "Open the app", pdf: "Download manual (PDF)", all: "Whole manual on one page", disc: "Legal notice", discT: "The calculator is an aid only. The author accepts no responsibility for how you mix, for any harm or for incorrect calculations – see the Legal notice chapter.", age: "For persons aged 18 and over only.", contact: "Contact", top: "Back to top", doc: "E-liquid Calculator 2.6 – manual", cover: "User manual", ver: "Version 2.6", tap: "Click an image to enlarge it" },
-    de: { menu: "Menü", contents: "Auf dieser Seite", chapters: "Kapitel", next: "Nächstes Kapitel", prev: "Vorheriges Kapitel", home: "Anleitung", open: "App öffnen", pdf: "Anleitung herunterladen (PDF)", all: "Gesamte Anleitung auf einer Seite", disc: "Rechtliche Hinweise", discT: "Der Rechner ist nur ein Hilfsmittel. Der Autor übernimmt keine Verantwortung für die Art des Mischens, für Schäden oder fehlerhafte Berechnungen – Details im Kapitel Rechtliche Hinweise.", age: "Nur für Personen ab 18 Jahren.", contact: "Kontakt", top: "Nach oben", doc: "E-Liquid-Rechner 2.6 – Anleitung", cover: "Benutzerhandbuch", ver: "Version 2.6", tap: "Zum Vergrößern auf ein Bild klicken" },
-    fr: { menu: "Menu", contents: "Dans cette page", chapters: "Chapitres", next: "Chapitre suivant", prev: "Chapitre précédent", home: "Guide", open: "Ouvrir l’application", pdf: "Télécharger le guide (PDF)", all: "Tout le guide sur une page", disc: "Mentions légales", discT: "Le calculateur n’est qu’une aide. L’auteur n’assume aucune responsabilité quant à la façon de mélanger, aux dommages ou aux erreurs de calcul – voir le chapitre Mentions légales.", age: "Réservé aux personnes de 18 ans et plus.", contact: "Contact", top: "Haut de page", doc: "Calculateur d’e-liquides 2.6 – guide", cover: "Guide d’utilisation", ver: "Version 2.6", tap: "Cliquez sur une image pour l’agrandir" },
-    pl: { menu: "Menu", contents: "Na tej stronie", chapters: "Rozdziały", next: "Następny rozdział", prev: "Poprzedni rozdział", home: "Poradnik", open: "Otwórz aplikację", pdf: "Pobierz poradnik (PDF)", all: "Cały poradnik na jednej stronie", disc: "Informacje prawne", discT: "Kalkulator jest tylko pomocą. Autor nie ponosi odpowiedzialności za sposób mieszania, za szkody ani za błędne obliczenia – szczegóły w rozdziale Informacje prawne.", age: "Wyłącznie dla osób od 18 roku życia.", contact: "Kontakt", top: "Do góry", doc: "Kalkulator e-liquidów 2.6 – poradnik", cover: "Instrukcja użytkownika", ver: "Wersja 2.6", tap: "Kliknij obraz, aby go powiększyć" },
-    es: { menu: "Menú", contents: "En esta página", chapters: "Capítulos", next: "Capítulo siguiente", prev: "Capítulo anterior", home: "Manual", open: "Abrir la aplicación", pdf: "Descargar el manual (PDF)", all: "Todo el manual en una página", disc: "Aviso legal", discT: "La calculadora es solo una ayuda. El autor no asume responsabilidad por la forma de mezclar, por daños ni por cálculos erróneos; detalles en el capítulo Aviso legal.", age: "Solo para mayores de 18 años.", contact: "Contacto", top: "Subir", doc: "Calculadora de e-liquids 2.6 – manual", cover: "Manual de usuario", ver: "Versión 2.6", tap: "Haz clic en una imagen para ampliarla" }
+    cs: { menu: "Menu", contents: "Obsah kapitoly", chapters: "Kapitoly", next: "Další kapitola", prev: "Předchozí kapitola", home: "Návod", open: "Otevřít aplikaci", pdf: "Stáhnout návod (PDF)", disc: "Právní upozornění", discT: "Kalkulačka slouží jako pomůcka. Autor nenese odpovědnost za způsob míchání, za škody ani za chybné výpočty – podrobně v kapitole Právní upozornění.", age: "Pouze pro osoby starší 18 let.", contact: "Kontakt", top: "Nahoru", doc: "Kalkulačka E-liquidů 2.6 – návod", cover: "Uživatelský návod", ver: "Verze 2.6", read: "Otevřít kapitolu", zoom: "Zvětšit", tap: "Kliknutím obrázek zvětšíte" },
+    en: { menu: "Menu", contents: "On this page", chapters: "Chapters", next: "Next chapter", prev: "Previous chapter", home: "Manual", open: "Open the app", pdf: "Download manual (PDF)", disc: "Legal notice", discT: "The calculator is an aid only. The author accepts no responsibility for how you mix, for any harm or for incorrect calculations – see the Legal notice chapter.", age: "For persons aged 18 and over only.", contact: "Contact", top: "Back to top", doc: "E-liquid Calculator 2.6 – manual", cover: "User manual", ver: "Version 2.6", read: "Open chapter", zoom: "Enlarge", tap: "Click an image to enlarge it" },
+    de: { menu: "Menü", contents: "Auf dieser Seite", chapters: "Kapitel", next: "Nächstes Kapitel", prev: "Vorheriges Kapitel", home: "Anleitung", open: "App öffnen", pdf: "Anleitung herunterladen (PDF)", disc: "Rechtliche Hinweise", discT: "Der Rechner ist nur ein Hilfsmittel. Der Autor übernimmt keine Verantwortung für die Art des Mischens, für Schäden oder fehlerhafte Berechnungen – Details im Kapitel Rechtliche Hinweise.", age: "Nur für Personen ab 18 Jahren.", contact: "Kontakt", top: "Nach oben", doc: "E-Liquid-Rechner 2.6 – Anleitung", cover: "Benutzerhandbuch", ver: "Version 2.6", read: "Kapitel öffnen", zoom: "Vergrößern", tap: "Zum Vergrößern auf ein Bild klicken" },
+    fr: { menu: "Menu", contents: "Dans cette page", chapters: "Chapitres", next: "Chapitre suivant", prev: "Chapitre précédent", home: "Guide", open: "Ouvrir l’application", pdf: "Télécharger le guide (PDF)", disc: "Mentions légales", discT: "Le calculateur n’est qu’une aide. L’auteur n’assume aucune responsabilité quant à la façon de mélanger, aux dommages ou aux erreurs de calcul – voir le chapitre Mentions légales.", age: "Réservé aux personnes de 18 ans et plus.", contact: "Contact", top: "Haut de page", doc: "Calculateur d’e-liquides 2.6 – guide", cover: "Guide d’utilisation", ver: "Version 2.6", read: "Ouvrir le chapitre", zoom: "Agrandir", tap: "Cliquez sur une image pour l’agrandir" },
+    pl: { menu: "Menu", contents: "Na tej stronie", chapters: "Rozdziały", next: "Następny rozdział", prev: "Poprzedni rozdział", home: "Poradnik", open: "Otwórz aplikację", pdf: "Pobierz poradnik (PDF)", disc: "Informacje prawne", discT: "Kalkulator jest tylko pomocą. Autor nie ponosi odpowiedzialności za sposób mieszania, za szkody ani za błędne obliczenia – szczegóły w rozdziale Informacje prawne.", age: "Wyłącznie dla osób od 18 roku życia.", contact: "Kontakt", top: "Do góry", doc: "Kalkulator e-liquidów 2.6 – poradnik", cover: "Instrukcja użytkownika", ver: "Wersja 2.6", read: "Otwórz rozdział", zoom: "Powiększ", tap: "Kliknij obraz, aby go powiększyć" },
+    es: { menu: "Menú", contents: "En esta página", chapters: "Capítulos", next: "Capítulo siguiente", prev: "Capítulo anterior", home: "Manual", open: "Abrir la aplicación", pdf: "Descargar el manual (PDF)", disc: "Aviso legal", discT: "La calculadora es solo una ayuda. El autor no asume responsabilidad por la forma de mezclar, por daños ni por cálculos erróneos; detalles en el capítulo Aviso legal.", age: "Solo para mayores de 18 años.", contact: "Contacto", top: "Subir", doc: "Calculadora de e-liquids 2.6 – manual", cover: "Manual de usuario", ver: "Versión 2.6", read: "Abrir capítulo", zoom: "Ampliar", tap: "Haz clic en una imagen para ampliarla" }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var state = { lang: "cs" };
@@ -34,7 +34,8 @@
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/`(.+?)`/g, "<code>$1</code>")
       .replace(/\[([^\]]+)\]\((.+?)\)/g, function (m, t, u) { return '<a href="' + u.replace(/%ROOT%/g, ROOT).replace(/%LANG%/g, state.lang) + '">' + t + "</a>"; })
-      .replace(/\{mail\}/g, '<a class="mailto" data-m="1"></a>');
+      .replace(/\{mail\}/g, '<a class="mailto" data-m="1"></a>')
+      .replace(/E-([Ll]iquid)/g, '<span class="nw">E-$1</span>');
   }
   function flag(c) { return '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">' + FLAGS[c] + "</svg>"; }
   var ICONS = {
@@ -44,6 +45,33 @@
     danger: '<circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/>'
   };
   function svg(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + "</svg>"; }
+  var GL = {   // ikony tlačítek a kapitol
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    zoom: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+    flask: '<path d="M9 3h6M10 3v6L4.6 18.6A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 15h9"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+    screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"/>',
+    shield: '<path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.8 7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    legal: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>'
+  };
+  function gi(n, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + GL[n] + "</svg>"; }
+  var CHM = {   // barva, ikona a náhled každé kapitoly
+    "zaklady": { c: "#37e08a", i: "flask", p: null },
+    "rychly-start": { c: "#ff9f43", i: "bolt", p: "gate" },
+    "aplikace": { c: "#3b9bff", i: "screen", p: "dash" },
+    "parametry": { c: "#a77bff", i: "calc", p: "calc-result" },
+    "ucet": { c: "#19d3ff", i: "shield", p: "settings" },
+    "instalace": { c: "#ff6fae", i: "phone", p: null },
+    "pravni": { c: "#ffd93b", i: "legal", p: null }
+  };
+  function chm(slugv) { return CHM[slugv] || { c: "#19d3ff", i: "book", p: null }; }
   function img(name) { return ROOT + "assets/man/" + state.lang + "/" + name + ".webp"; }
   function slug(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
@@ -58,7 +86,7 @@
       else if (t === "legend") out.push('<ol class="legend">' + b[1].map(function (x) { return "<li><span>" + inline(x) + "</span></li>"; }).join("") + "</ol>");
       else if (t === "note") out.push('<div class="note ' + b[1] + '">' + svg(b[1]) + "<div><strong class=\"nt\">" + inline(b[2]) + "</strong><p>" + inline(b[3]) + "</p></div></div>");
       else if (t === "table") out.push('<div class="tw"><table><thead><tr>' + b[1].map(function (h) { return "<th>" + inline(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + b[2].map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
-      else if (t === "img") out.push('<figure><a href="' + img(b[1]) + '" target="_blank" rel="noopener"><img src="' + img(b[1]) + '" alt="' + esc(b[2]) + '" loading="lazy"></a><figcaption>' + inline(b[3] || b[2]) + "</figcaption></figure>");
+      else if (t === "img") out.push('<figure class="' + (b[1] === "gate" ? "portrait" : "") + '"><a class="shot" href="' + img(b[1]) + '" target="_blank" rel="noopener"><img src="' + img(b[1]) + '" alt="' + esc(b[2]) + '" loading="lazy"></a><figcaption><span>' + inline(b[3] || b[2]) + '</span><a class="zoom" href="' + img(b[1]) + '" target="_blank" rel="noopener">' + gi("zoom") + esc(S[state.lang].zoom) + "</a></figcaption></figure>");
       else if (t === "html") out.push(b[1]);
     });
     return out.join("\n");
@@ -72,37 +100,45 @@
     var L = S[state.lang];
     var cur = LANGS.filter(function (l) { return l.code === state.lang; })[0];
     return '<div class="bg" aria-hidden="true"></div><header class="top"><div class="wrap top-in">' +
-      '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="40" height="48"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">2.6</span></a>' +
-      '<nav class="top-nav"><a href="' + ROOT + '?lang=' + state.lang + '">' + esc(L.home) + '</a><a href="' + APP_URL + '" target="_blank" rel="noopener">' + esc(L.open) + '</a></nav>' +
+      '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">2.6</span></a>' +
+      '<nav class="top-nav"><a class="btn sm" href="' + ROOT + '?lang=' + state.lang + '">' + gi("book") + "<span>" + esc(L.home) + '</span></a><a class="btn sm primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a></nav>' +
       '<div class="right">' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
       '<div class="lang" id="langWrap"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">' + flag(state.lang) + "<span>" + esc(cur.name) + '</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' +
       '<ul class="lang-menu" id="langMenu" role="listbox">' + LANGS.map(function (l) { return '<li role="none"><button role="option" type="button" data-l="' + l.code + '" class="' + (l.code === state.lang ? "sel" : "") + '">' + flag(l.code) + "<span>" + esc(l.name) + "</span></button></li>"; }).join("") + "</ul></div></div></div></header>";
   }
   function footer() {
     var L = S[state.lang];
-    return '<footer><div class="wrap fgrid"><div><p><strong>' + esc(L.age) + "</strong></p><p>" + esc(L.discT) + '</p><p><a href="' + chapUrl("pravni") + '">' + esc(L.disc) + '</a></p></div>' +
-      '<div><p>' + esc(L.contact) + ': <a class="mailto" data-m="1"></a></p><div class="fbtns"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + esc(L.open) + '</a>' +
-      '<a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + esc(L.pdf) + '</a><a class="btn" href="' + ROOT + "tisk/?lang=" + state.lang + '">' + esc(L.all) + "</a></div></div></div></footer>";
+    return '<footer><div class="wrap fgrid"><div class="fage"><div class="age-badge" aria-hidden="true">18+</div><div><p><strong>' + esc(L.age) + "</strong></p><p>" + esc(L.discT) + '</p><p><a class="btn sm" href="' + chapUrl("pravni") + '">' + gi("legal") + "<span>" + esc(L.disc) + '</span></a></p></div></div>' +
+      '<div class="fcontact"><div class="mailcard">' + gi("mail") + '<div><small>' + esc(L.contact) + '</small><a class="mailto" data-m="1"></a></div></div><div class="fbtns"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a>' +
+      '<a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a></div></div></div></footer>";
   }
   function renderHub() {
-    var H = hub(), L = S[state.lang];
-    return '<main class="wrap"><section class="hero"><div class="eyebrow">' + inline(H.eyebrow) + "</div><h1>" + inline(H.title) + '</h1><p class="lead">' + inline(H.lead) + "</p>" +
-      '<div class="notice">' + svg("warn") + "<div><b>" + inline(H.notice[0]) + "</b> " + inline(H.notice[1]) + "</div></div>" +
-      '<div class="paths"><a class="path" href="' + chapUrl("zaklady") + '"><strong>' + inline(H.p1[0]) + "</strong><span>" + inline(H.p1[1]) + "</span><em>" + inline(H.p1[2]) + ' →</em></a>' +
-      '<a class="path b2" href="' + chapUrl("rychly-start") + '"><strong>' + inline(H.p2[0]) + "</strong><span>" + inline(H.p2[1]) + "</span><em>" + inline(H.p2[2]) + " →</em></a></div>" +
-      '<h2 class="sec-h">' + inline(H.contentsTitle) + '</h2><div class="cards">' + chapters().map(function (c, i) { return '<a class="card" href="' + chapUrl(c[0]) + '"><span class="n">' + (i + 1) + "</span><strong>" + inline(c[1]) + "</strong><span>" + inline(c[2]) + "</span></a>"; }).join("") + "</div>" +
-      (H.extra ? blocks(H.extra) : "") + "</section></main>";
+    var H = hub(), L = S[state.lang], cs = chapters(), inst = cs.filter(function (x) { return x[0] === "instalace"; })[0];
+    function pcard(cls, href, ic, p) {
+      return '<a class="path ' + cls + '" href="' + href + '"><span class="p-ic">' + gi(ic) + '</span><strong>' + inline(p[0]) + "</strong><span class=\"p-d\">" + inline(p[1]) + '</span><span class="p-go">' + inline(p[2]) + gi("arrow") + "</span></a>";
+    }
+    return '<main class="wrap"><section class="hero hub-hero"><div class="hero-txt"><div class="eyebrow">' + inline(H.eyebrow) + "</div><h1>" + inline(H.title) + '</h1><p class="lead">' + inline(H.lead) + "</p>" +
+      '<div class="quick"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a><a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a>" + (inst ? '<a class="btn" href="' + chapUrl("instalace") + '">' + gi("phone") + "<span>" + inline(inst[1]) + "</span></a>" : "") + "</div></div>" +
+      '<div class="hero-art" aria-hidden="true"><img src="' + ROOT + 'assets/img/logo-hero.webp" alt="" width="300" height="300"></div></section>' +
+      '<div class="notice slim">' + svg("warn") + "<div><b>" + inline(H.notice[0]) + "</b> " + inline(H.notice[1]) + "</div></div>" +
+      '<div class="paths">' + pcard("b1", chapUrl("zaklady"), "flask", H.p1) + pcard("b2", chapUrl("rychly-start"), "bolt", H.p2) + "</div>" +
+      '<h2 class="sec-h">' + inline(H.contentsTitle) + '</h2><div class="cards">' + cs.map(function (c, i) {
+        var m = chm(c[0]);
+        return '<a class="card" style="--cc:' + m.c + '" href="' + chapUrl(c[0]) + '"><span class="c-vis' + (m.p ? " has-img" : "") + '">' + (m.p ? '<img src="' + img(m.p) + '" alt="" loading="lazy">' : "") + '<span class="c-ic">' + gi(m.i) + '</span><span class="n">' + (i + 1) + '</span></span><span class="c-body"><strong>' + inline(c[1]) + "</strong><span>" + inline(c[2]) + '</span><em class="c-go">' + esc(L.read) + gi("arrow") + "</em></span></a>";
+      }).join("") + "</div>" +
+      (H.extra ? blocks(H.extra) : "") + "</main>";
   }
   function renderChapter() {
     var L = S[state.lang], cs = chapters(), idx = -1, c = content(CH);
     cs.forEach(function (x, i) { if (x[0] === CH) idx = i; });
     var side = '<h4>' + esc(L.chapters) + "</h4>" + cs.map(function (x, i) {
       var cur = x[0] === CH;
-      return '<a class="' + (cur ? "cur" : "") + '" href="' + chapUrl(x[0]) + '">' + (i + 1) + ". " + inline(x[1]) + "</a>" +
+      return '<a class="' + (cur ? "cur" : "") + '" style="--cc:' + chm(x[0]).c + '" href="' + chapUrl(x[0]) + '"><i class="dot"></i>' + (i + 1) + ". " + inline(x[1]) + "</a>" +
         (cur ? '<div class="toc">' + c.blocks.filter(function (b) { return b[0] === "h2"; }).map(function (b) { return '<a href="#' + b[1] + '">' + inline(b[2]) + "</a>"; }).join("") + "</div>" : "");
     }).join("");
     var prev = cs[idx - 1], next = cs[idx + 1];
-    return '<main class="wrap"><div class="layout"><aside class="side" id="side">' + side + '</aside><article><div class="chead"><div class="crumb"><a href="' + ROOT + "?lang=" + state.lang + '">' + esc(L.home) + "</a> / " + (idx + 1) + ". " + inline(cs[idx][1]) + "</div><h1>" + inline(c.title) + '</h1><p class="lead">' + inline(c.lead) + "</p></div>" +
+    var cm = chm(CH);
+    return '<main class="wrap" style="--cc:' + cm.c + '"><div class="layout"><aside class="side" id="side">' + side + '</aside><article><div class="chead"><span class="ch-ic">' + gi(cm.i) + '</span><div class="ch-t"><div class="crumb"><a href="' + ROOT + "?lang=" + state.lang + '">' + esc(L.home) + "</a> / " + (idx + 1) + ". " + inline(cs[idx][1]) + "</div><h1>" + inline(c.title) + '</h1><p class="lead">' + inline(c.lead) + "</p></div></div>" +
       blocks(c.blocks) + '<nav class="pn">' + (prev ? '<a href="' + chapUrl(prev[0]) + '"><small>← ' + esc(L.prev) + "</small>" + inline(prev[1]) + "</a>" : "<span></span>") + (next ? '<a href="' + chapUrl(next[0]) + '"><small>' + esc(L.next) + " →</small>" + inline(next[1]) + "</a>" : "<span></span>") + "</nav></article></div></main>";
   }
   function installSteps() {   // pro PDF / tisk: text instalace převzatý z mobilního průvodce
@@ -115,7 +151,7 @@
   }
   function renderPrint() {
     var L = S[state.lang], H = hub();
-    var h = '<main class="wrap"><section class="cover"><div class="eyebrow">' + esc(L.ver) + "</div><h1>" + esc(L.doc) + '</h1><p class="lead">' + inline(H.lead) + '</p><div class="notice">' + svg("warn") + "<div><b>" + inline(H.notice[0]) + "</b> " + inline(H.notice[1]) + "</div></div></section>";
+    var h = '<main class="wrap"><section class="cover"><img class="cover-logo" src="' + ROOT + 'assets/img/logo-hero.webp" alt="" width="150" height="150"><div class="eyebrow">' + esc(L.ver) + "</div><h1>" + esc(L.doc) + '</h1><p class="lead">' + inline(H.lead) + '</p><div class="notice">' + svg("warn") + "<div><b>" + inline(H.notice[0]) + "</b> " + inline(H.notice[1]) + "</div></div></section>";
     chapters().forEach(function (x, i) {
       var c = content(x[0]);
       h += '<section class="pchap" id="c-' + x[0] + '"><div class="layout"><article><div class="chead"><div class="crumb">' + (i + 1) + "/" + chapters().length + "</div><h1>" + inline(c ? c.title : x[1]) + '</h1><p class="lead">' + inline(c ? c.lead : x[2]) + "</p></div>" +
