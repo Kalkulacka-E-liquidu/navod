@@ -235,7 +235,8 @@
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", T.desc);
     var og = document.querySelector('meta[property="og:title"]'); if (og) og.setAttribute("content", T.docTitle);
     $("#guideT").textContent = T.guide; $("#guideS").textContent = T.guideSub;
-    $("#heroTitle").innerHTML = esc(T.heroA) + ' <span class="glow">' + esc(T.heroB) + "</span> " + esc(T.heroC);
+    function nw(x) { return esc(x).replace(/(\S*E-[Ll]iquid\S*)/g, '<span class="nw">$1</span>'); }
+    $("#heroTitle").innerHTML = nw(T.heroA) + ' <span class="glow">' + nw(T.heroB) + "</span> " + nw(T.heroC);
     $("#heroSub").textContent = T.heroSub;
     $("#openApp").querySelector("span").textContent = T.open;
     $("#copyBtn").querySelector("span").textContent = T.copy;
