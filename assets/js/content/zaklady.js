@@ -1,0 +1,267 @@
+window.MAN = window.MAN || {};
+window.MAN.zaklady = {
+cs: { title: "Základy míchání", lead: "Co je e-liquid, z čeho se skládá a jak se bezpečně míchá. Začněte tady, pokud s mícháním teprve začínáte.", blocks: [
+ ["h2", "co-je", "Z čeho se e-liquid skládá"],
+ ["p", "E-liquid je kapalina do elektronické cigarety. Skládá se ze čtyř věcí: **PG**, **VG**, **aroma** a (nepovinně) **nikotinu**. Hotový liquid si můžete koupit, nebo ho namíchat sami z jednotlivých složek. Kalkulačka E-liquidů vám pomůže přesně vypočítat, kolik čeho odměřit."],
+ ["table", ["Složka", "Co to je", "K čemu slouží"], [
+  ["**PG** (propylenglykol)", "Řídká, čirá kapalina bez výrazné chuti.", "Dobře nese chuť, dává výraznější „úder“ v krku. Méně páry."],
+  ["**VG** (rostlinný glycerin)", "Hustší, nasládlá kapalina.", "Tvoří hodně páry a jemnější pocit. Je hustší, proto pomaleji saje do knotu."],
+  ["**Nikotin**", "Účinná látka, dodává se jako koncentrovaný roztok (booster).", "Určuje sílu liquidu. Dá se vynechat (0 mg/ml)."],
+  ["**Aroma** (příchuť)", "Koncentrát chuti, obvykle na bázi PG.", "Dává liquidu chuť. Dávkuje se v procentech z objemu."]
+ ]],
+ ["h2", "pg-vg", "Poměr VG/PG"],
+ ["p", "Poměr VG/PG říká, kolik procent liquidu tvoří VG a kolik PG. Zapisuje se například 70/30 (70 % VG, 30 % PG). V aplikaci ho zadáváte jako [[Cílový poměr VG/PG (%)]]."],
+ ["table", ["Poměr", "Typické použití", "Charakter"], [
+  ["50/50", "Menší zařízení, pod systémy, „plíce přes ústa“.", "Výraznější chuť, silnější úder v krku."],
+  ["70/30", "Běžné zařízení s větším odporem vzduchu.", "Vyvážená pára i chuť."],
+  ["80/20 a víc VG", "Zařízení pro hodně páry.", "Hustý, jemný, hodně páry; chuť může být tlumenější."]
+ ]],
+ ["note", "info", "Pozor na zařízení", "Ne každé zařízení zvládne hustý liquid. Řiďte se doporučením výrobce vašeho zařízení. Příliš hustý liquid může špatně nasávat do knotu."],
+ ["h2", "nikotin", "Nikotin a booster"],
+ ["p", "Nikotin se do liquidu přidává jako **booster** – hotový roztok nikotinu o známé síle (například 20 mg/ml) v PG nebo VG. Síla se udává v **mg/ml**."],
+ ["ul", ["**Cílový nikotin** je síla hotového liquidu. Booster se tím ředí, takže booster 20 mg/ml dá po zředění například 3 mg/ml.", "Čím silnější booster, tím méně ho potřebujete. Booster musí být vždy silnější než cílový nikotin.", "Booster má vlastní podíl VG/PG (např. 50/50). Aplikace s ním počítá."]],
+ ["p", "Jaká síla je pro vás správná, je individuální. Začátečníci obvykle začínají nízko a podle potřeby upravují. Nikotin vyvolává závislost."],
+ ["note", "info", "Nikotinová sůl a klasický nikotin", "Existují dva druhy nikotinu: klasický a nikotinová sůl. Pro výpočet objemů je rozdíl jen v síle a poměru VG/PG boosteru, které zadáte do skladu. Používejte typ, který váš druh zařízení doporučuje."],
+ ["h2", "aroma", "Aroma a dávkování"],
+ ["p", "Aroma se dávkuje v procentech z výsledného objemu ([[Dávkování aroma (%)]]). Správné procento určuje výrobce aroma, obvykle bývá v rozmezí zhruba 5–20 %. Nedávkujte víc, než výrobce doporučuje – chuť by byla hořká nebo chemická."],
+ ["ul", ["Většina aromat je na bázi PG. Pokud je aroma jiné (např. na bázi VG), zadejte jeho [[Podíl VG (%)]] do skladu.", "Pro každou novou chuť si vyzkoušejte menší várku."]],
+ ["h2", "zrani", "Zrání (steeping)"],
+ ["p", "Čerstvě namíchaný liquid ještě nemá finální chuť. Aroma se potřebuje „propojit“ s bází. Doba zrání se liší: ovocné chutě často stačí pár dní, tabákové, krémové a dezertní chutě i několik týdnů. Doba zrání je u aroma ve skladu ([[Doba zrání (dní)]]) a aplikace po potvrzení várky odpočítává zbývající dny."],
+ ["ul", ["Láhev po namíchání důkladně protřepejte.", "Uchovávejte ji na tmavém a chladném místě, uzavřenou.", "Láhev označte datem a složením."]],
+ ["h2", "vybaveni", "Vybavení a postup"],
+ ["ul", ["čisté lahvičky (nejlépe tmavé, s pojistkou proti otevření dětmi),", "stříkačky nebo odměrky na přesné odměření v ml (zvlášť na každou surovinu),", "jednorázové rukavice, papírové utěrky,", "štítky a fix na označení síly nikotinu a data,", "stolní podložka, kterou nevadí případně znečistit."]],
+ ["ol", ["V aplikaci spočítejte recepturu (viz kapitola [Rychlý start](%ROOT%rychly-start/?lang=%LANG%)).", "Odměřte VG a PG báze, potom booster a nakonec aroma – přesně podle kroků v aplikaci.", "Láhev uzavřete a důkladně protřepejte.", "Označte ji (název, síla nikotinu v mg/ml, datum) a nechte uzrát.", "Potvrďte míchání v aplikaci, aby se odečetl sklad."]],
+ ["h2", "bezpecnost", "Bezpečnost"],
+ ["note", "danger", "Nikotin je jedovatá látka", "Koncentrovaný nikotin (booster) je při styku s kůží, požití nebo vdechnutí nebezpečný, zvlášť pro děti a zvířata. Pracujte v rukavicích, uchovávejte mimo dosah dětí a zvířat a vše jasně označte."],
+ ["ul", ["Rozlitý liquid ihned setřete a místo omyjte. Kůži, na kterou se dostal liquid, omyjte vodou a mýdlem.", "Při zasažení očí je dlouze vyplachujte čistou vodou.", "Při pozření nebo příznacích otravy (nevolnost, závrať, bolest hlavy, zrychlený tep) ihned volejte tísňovou linku **112**. V Česku také Toxikologické informační středisko: 224 919 293 a 224 915 402.", "Přípravky neskladujte v nádobách od potravin nebo nápojů.", "Neodměřujte nikotin ani aroma, když jste unavení nebo roztržití."]],
+ ["note", "warn", "Zákon a vlastní odpovědnost", "Pravidla pro nikotinové přípravky se v jednotlivých zemích liší. Míchání je určeno pouze pro vlastní spotřebu osob starších 18 let. Prodej a poskytování namíchaných liquidů dalším osobám může být regulováno zákonem. Zjistěte si pravidla své země. Pamatujte: míchání děláte na vlastní odpovědnost – viz [Právní upozornění](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini slovníček"],
+ ["table", ["Pojem", "Význam"], [
+  ["Báze", "Směs PG a VG (případně i s nikotinem), do které se přidává aroma."],
+  ["Booster", "Roztok nikotinu o známé síle určený k přidání do báze."],
+  ["Zrání (steeping)", "Odležení liquidu, aby se chuť spojila."],
+  ["MTL / DL", "Styl vapování: „plíce přes ústa“ (MTL) a přímo do plic (DL)."],
+  ["mg/ml", "Síla nikotinu: miligramů nikotinu v jednom mililitru liquidu."]
+ ]]
+]},
+en: { title: "Mixing basics", lead: "What e-liquid is, what it is made of and how to mix it safely. Start here if you are new to mixing.", blocks: [
+ ["h2", "co-je", "What an e-liquid is made of"],
+ ["p", "E-liquid is the liquid used in an electronic cigarette. It consists of four things: **PG**, **VG**, **flavor** and (optionally) **nicotine**. You can buy a finished liquid or mix your own from the individual ingredients. The E-liquid Calculator helps you work out exactly how much of each to measure."],
+ ["table", ["Ingredient", "What it is", "What it does"], [
+  ["**PG** (propylene glycol)", "A thin, clear liquid with hardly any taste.", "Carries flavor well and gives a stronger throat hit. Less vapor."],
+  ["**VG** (vegetable glycerin)", "A thicker, slightly sweet liquid.", "Produces lots of vapor and a smoother feel. It is thicker, so it soaks into the wick more slowly."],
+  ["**Nicotine**", "The active substance, supplied as a concentrated solution (booster).", "Sets the strength of the liquid. It can be left out (0 mg/ml)."],
+  ["**Flavor** (aroma)", "A flavor concentrate, usually PG-based.", "Gives the liquid its taste. Dosed as a percentage of the volume."]
+ ]],
+ ["h2", "pg-vg", "The VG/PG ratio"],
+ ["p", "The VG/PG ratio tells you what percentage of the liquid is VG and what is PG. It is written, for example, 70/30 (70 % VG, 30 % PG). In the app you enter it as the [[Cílový poměr VG/PG (%)]]."],
+ ["table", ["Ratio", "Typical use", "Character"], [
+  ["50/50", "Smaller devices, pod systems, mouth-to-lung.", "More pronounced flavor, stronger throat hit."],
+  ["70/30", "Common devices with more airflow.", "Balanced vapor and flavor."],
+  ["80/20 and more VG", "Devices built for lots of vapor.", "Thick, smooth, lots of vapor; flavor may be more muted."]
+ ]],
+ ["note", "info", "Mind your device", "Not every device copes with a thick liquid. Follow your device maker’s recommendation. A liquid that is too thick may wick poorly."],
+ ["h2", "nikotin", "Nicotine and boosters"],
+ ["p", "Nicotine is added to the liquid as a **booster** – a ready-made nicotine solution of known strength (for example 20 mg/ml) in PG or VG. Strength is given in **mg/ml**."],
+ ["ul", ["The **target nicotine** is the strength of the finished liquid. The booster is diluted by it, so a 20 mg/ml booster gives, say, 3 mg/ml after dilution.", "The stronger the booster, the less of it you need. The booster must always be stronger than the target nicotine.", "A booster has its own VG/PG share (for example 50/50). The app takes it into account."]],
+ ["p", "The right strength is personal. Beginners usually start low and adjust as needed. Nicotine is addictive."],
+ ["note", "info", "Nicotine salt and freebase nicotine", "There are two kinds of nicotine: classic (freebase) and nicotine salt. For the volume calculation the only difference is the strength and the VG/PG ratio of the booster you enter in stock. Use the type recommended for your kind of device."],
+ ["h2", "aroma", "Flavor and dosage"],
+ ["p", "Flavor is dosed as a percentage of the final volume ([[Dávkování aroma (%)]]). The right percentage is set by the flavor’s manufacturer; it is usually somewhere around 5–20 %. Do not exceed the recommended dosage – the taste becomes bitter or chemical."],
+ ["ul", ["Most flavors are PG-based. If a flavor is different (for example VG-based), enter its [[Podíl VG (%)]] in stock.", "For every new flavor, try a small batch first."]],
+ ["h2", "zrani", "Steeping"],
+ ["p", "A freshly mixed liquid does not yet have its final taste. The flavor needs time to “marry” with the base. Steeping time varies: fruity flavors often need only a few days, tobacco, creamy and dessert flavors even several weeks. The steeping time is stored with the flavor in stock ([[Doba zrání (dní)]]) and the app counts down the remaining days after you confirm a batch."],
+ ["ul", ["Shake the bottle thoroughly after mixing.", "Keep it closed in a dark, cool place.", "Label the bottle with the date and composition."]],
+ ["h2", "vybaveni", "Equipment and procedure"],
+ ["ul", ["clean bottles (ideally dark, with a child-resistant cap),", "syringes or measuring cups to measure exactly in ml (a separate one for each ingredient),", "disposable gloves and paper towels,", "labels and a marker for the nicotine strength and the date,", "a mat that you do not mind getting stained."]],
+ ["ol", ["Work out the recipe in the app (see the [Quick start](%ROOT%rychly-start/?lang=%LANG%) chapter).", "Measure the VG and PG of the base, then the booster and finally the flavor – exactly following the steps in the app.", "Close the bottle and shake it thoroughly.", "Label it (name, nicotine strength in mg/ml, date) and let it steep.", "Confirm the mixing in the app so the stock is deducted."]],
+ ["h2", "bezpecnost", "Safety"],
+ ["note", "danger", "Nicotine is a poison", "Concentrated nicotine (booster) is dangerous on contact with skin, when swallowed or inhaled, especially for children and pets. Work wearing gloves, keep everything out of reach of children and pets, and label it clearly."],
+ ["ul", ["Wipe up spilled liquid at once and wash the area. Wash skin that has come into contact with liquid with soap and water.", "If it gets into your eyes, rinse them for a long time with clean water.", "If it is swallowed, or you have symptoms of poisoning (nausea, dizziness, headache, fast heartbeat), call the emergency number **112** (or your local poison control centre) immediately.", "Never store mixtures in food or drink containers.", "Do not measure nicotine or flavor when you are tired or distracted."]],
+ ["note", "warn", "The law and your own responsibility", "Rules for nicotine products differ from country to country. Mixing is intended only for the personal use of persons aged 18 and over. Selling or giving mixed liquids to others may be regulated by law. Find out the rules in your country. Remember: you mix at your own responsibility – see the [Legal notice](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini glossary"],
+ ["table", ["Term", "Meaning"], [
+  ["Base", "A mix of PG and VG (possibly with nicotine) to which flavor is added."],
+  ["Booster", "A nicotine solution of known strength intended to be added to a base."],
+  ["Steeping", "Letting the liquid rest so the flavor blends."],
+  ["MTL / DL", "Vaping styles: mouth-to-lung (MTL) and direct-to-lung (DL)."],
+  ["mg/ml", "Nicotine strength: milligrams of nicotine in one millilitre of liquid."]
+ ]]
+]},
+de: { title: "Grundlagen des Mischens", lead: "Was E-Liquid ist, woraus es besteht und wie man es sicher mischt. Beginnen Sie hier, wenn Sie neu im Mischen sind.", blocks: [
+ ["h2", "co-je", "Woraus ein E-Liquid besteht"],
+ ["p", "E-Liquid ist die Flüssigkeit für eine elektronische Zigarette. Sie besteht aus vier Dingen: **PG**, **VG**, **Aroma** und (optional) **Nikotin**. Sie können ein fertiges Liquid kaufen oder selbst aus den einzelnen Zutaten mischen. Der E-Liquid-Rechner hilft Ihnen, genau auszurechnen, wie viel von jeder Zutat abzumessen ist."],
+ ["table", ["Zutat", "Was es ist", "Wofür es dient"], [
+  ["**PG** (Propylenglykol)", "Eine dünne, klare Flüssigkeit ohne ausgeprägten Geschmack.", "Trägt Geschmack gut und gibt einen stärkeren „Throat Hit“. Weniger Dampf."],
+  ["**VG** (pflanzliches Glycerin)", "Eine dickere, leicht süßliche Flüssigkeit.", "Erzeugt viel Dampf und ein weicheres Gefühl. Sie ist dicker und saugt daher langsamer in den Docht."],
+  ["**Nikotin**", "Der Wirkstoff, geliefert als konzentrierte Lösung (Booster).", "Bestimmt die Stärke des Liquids. Kann entfallen (0 mg/ml)."],
+  ["**Aroma**", "Ein Geschmackskonzentrat, meist auf PG-Basis.", "Gibt dem Liquid den Geschmack. Wird in Prozent des Volumens dosiert."]
+ ]],
+ ["h2", "pg-vg", "Das VG/PG-Verhältnis"],
+ ["p", "Das VG/PG-Verhältnis gibt an, wie viel Prozent des Liquids VG und wie viel PG sind. Man schreibt es zum Beispiel 70/30 (70 % VG, 30 % PG). In der App geben Sie es als [[Cílový poměr VG/PG (%)]] ein."],
+ ["table", ["Verhältnis", "Typische Verwendung", "Charakter"], [
+  ["50/50", "Kleinere Geräte, Pod-Systeme, Mund-zu-Lunge.", "Ausgeprägterer Geschmack, stärkerer Throat Hit."],
+  ["70/30", "Übliche Geräte mit mehr Luftzug.", "Ausgewogener Dampf und Geschmack."],
+  ["80/20 und mehr VG", "Geräte für viel Dampf.", "Dick, weich, viel Dampf; der Geschmack kann gedämpfter sein."]
+ ]],
+ ["note", "info", "Auf das Gerät achten", "Nicht jedes Gerät kommt mit dickem Liquid zurecht. Folgen Sie der Empfehlung des Geräteherstellers. Ein zu dickes Liquid kann schlecht in den Docht ziehen."],
+ ["h2", "nikotin", "Nikotin und Booster"],
+ ["p", "Nikotin wird dem Liquid als **Booster** zugesetzt – eine fertige Nikotinlösung bekannter Stärke (zum Beispiel 20 mg/ml) in PG oder VG. Die Stärke wird in **mg/ml** angegeben."],
+ ["ul", ["Das **Ziel-Nikotin** ist die Stärke des fertigen Liquids. Der Booster wird dadurch verdünnt, ein Booster mit 20 mg/ml ergibt nach dem Verdünnen zum Beispiel 3 mg/ml.", "Je stärker der Booster, desto weniger brauchen Sie davon. Der Booster muss immer stärker sein als das Ziel-Nikotin.", "Ein Booster hat einen eigenen VG/PG-Anteil (zum Beispiel 50/50). Die App berücksichtigt ihn."]],
+ ["p", "Welche Stärke die richtige ist, ist individuell. Anfänger beginnen meist niedrig und passen bei Bedarf an. Nikotin macht abhängig."],
+ ["note", "info", "Nikotinsalz und klassisches Nikotin", "Es gibt zwei Arten von Nikotin: klassisches (Freebase) und Nikotinsalz. Für die Mengenberechnung unterscheiden sie sich nur in der Stärke und im VG/PG-Verhältnis des Boosters, die Sie im Lager eingeben. Verwenden Sie die für Ihr Gerät empfohlene Art."],
+ ["h2", "aroma", "Aroma und Dosierung"],
+ ["p", "Das Aroma wird in Prozent des Endvolumens dosiert ([[Dávkování aroma (%)]]). Den richtigen Prozentsatz gibt der Aromahersteller vor; üblich sind etwa 5–20 %. Überschreiten Sie die empfohlene Dosierung nicht – der Geschmack wird sonst bitter oder chemisch."],
+ ["ul", ["Die meisten Aromen basieren auf PG. Ist ein Aroma anders (zum Beispiel VG-basiert), tragen Sie im Lager seinen [[Podíl VG (%)]] ein.", "Probieren Sie jedes neue Aroma zuerst in einer kleinen Charge."]],
+ ["h2", "zrani", "Reifung (Steeping)"],
+ ["p", "Ein frisch gemischtes Liquid hat noch nicht seinen endgültigen Geschmack. Das Aroma braucht Zeit, um sich mit der Basis zu verbinden. Die Reifezeit ist unterschiedlich: Fruchtige Aromen brauchen oft nur wenige Tage, Tabak-, Creme- und Dessertaromen auch mehrere Wochen. Die Reifezeit wird beim Aroma im Lager gespeichert ([[Doba zrání (dní)]]), und die App zählt nach dem Bestätigen einer Charge die verbleibenden Tage herunter."],
+ ["ul", ["Schütteln Sie die Flasche nach dem Mischen gründlich.", "Bewahren Sie sie geschlossen an einem dunklen, kühlen Ort auf.", "Beschriften Sie die Flasche mit Datum und Zusammensetzung."]],
+ ["h2", "vybaveni", "Ausrüstung und Vorgehen"],
+ ["ul", ["saubere Flaschen (am besten dunkel, mit kindersicherem Verschluss),", "Spritzen oder Messbecher zum genauen Abmessen in ml (je eine pro Zutat),", "Einweghandschuhe und Papiertücher,", "Etiketten und ein Stift für Nikotinstärke und Datum,", "eine Unterlage, die ruhig schmutzig werden darf."]],
+ ["ol", ["Berechnen Sie das Rezept in der App (siehe Kapitel [Schnellstart](%ROOT%rychly-start/?lang=%LANG%)).", "Messen Sie VG und PG der Basis ab, dann den Booster und zuletzt das Aroma – genau nach den Schritten in der App.", "Verschließen Sie die Flasche und schütteln Sie sie gründlich.", "Beschriften Sie sie (Name, Nikotinstärke in mg/ml, Datum) und lassen Sie sie reifen.", "Bestätigen Sie das Mischen in der App, damit der Bestand abgebucht wird."]],
+ ["h2", "bezpecnost", "Sicherheit"],
+ ["note", "danger", "Nikotin ist ein Gift", "Konzentriertes Nikotin (Booster) ist bei Hautkontakt, Verschlucken oder Einatmen gefährlich, besonders für Kinder und Tiere. Arbeiten Sie mit Handschuhen, bewahren Sie alles außerhalb der Reichweite von Kindern und Tieren auf und beschriften Sie es deutlich."],
+ ["ul", ["Verschüttetes Liquid sofort aufwischen und die Stelle reinigen. Haut, die mit Liquid in Berührung kam, mit Wasser und Seife waschen.", "Bei Augenkontakt lange mit klarem Wasser spülen.", "Bei Verschlucken oder Vergiftungssymptomen (Übelkeit, Schwindel, Kopfschmerzen, schneller Puls) sofort den Notruf **112** (oder Ihre Giftnotrufzentrale) anrufen.", "Bewahren Sie Mischungen niemals in Lebensmittel- oder Getränkebehältern auf.", "Messen Sie Nikotin und Aroma nicht ab, wenn Sie müde oder abgelenkt sind."]],
+ ["note", "warn", "Gesetz und eigene Verantwortung", "Die Regeln für Nikotinprodukte unterscheiden sich von Land zu Land. Das Mischen ist nur für den Eigenverbrauch von Personen ab 18 Jahren gedacht. Verkauf oder Weitergabe gemischter Liquids an andere kann gesetzlich geregelt sein. Informieren Sie sich über die Regeln in Ihrem Land. Denken Sie daran: Sie mischen auf eigene Verantwortung – siehe [Rechtliche Hinweise](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini-Glossar"],
+ ["table", ["Begriff", "Bedeutung"], [
+  ["Basis", "Eine Mischung aus PG und VG (gegebenenfalls mit Nikotin), der Aroma zugesetzt wird."],
+  ["Booster", "Eine Nikotinlösung bekannter Stärke zum Zusetzen zu einer Basis."],
+  ["Reifung (Steeping)", "Ruhen des Liquids, damit sich der Geschmack verbindet."],
+  ["MTL / DL", "Dampfstile: Mund-zu-Lunge (MTL) und direkt in die Lunge (DL)."],
+  ["mg/ml", "Nikotinstärke: Milligramm Nikotin in einem Milliliter Liquid."]
+ ]]
+]},
+fr: { title: "Bases du mélange", lead: "Ce qu’est un e-liquide, de quoi il est fait et comment le mélanger en sécurité. Commencez ici si vous débutez.", blocks: [
+ ["h2", "co-je", "De quoi se compose un e-liquide"],
+ ["p", "L’e-liquide est le liquide d’une cigarette électronique. Il se compose de quatre éléments : **PG**, **VG**, **arôme** et (facultatif) **nicotine**. Vous pouvez acheter un liquide tout fait ou le mélanger vous-même à partir des ingrédients. Le Calculateur d’e-liquides vous aide à calculer exactement quelle quantité de chaque ingrédient mesurer."],
+ ["table", ["Ingrédient", "Ce que c’est", "À quoi il sert"], [
+  ["**PG** (propylène glycol)", "Un liquide fluide et clair, presque sans goût.", "Porte bien la saveur et donne un « hit » plus marqué dans la gorge. Moins de vapeur."],
+  ["**VG** (glycérine végétale)", "Un liquide plus épais, légèrement sucré.", "Produit beaucoup de vapeur et une sensation plus douce. Plus épais, il imbibe la mèche plus lentement."],
+  ["**Nicotine**", "La substance active, fournie en solution concentrée (booster).", "Détermine la force du liquide. Peut être omise (0 mg/ml)."],
+  ["**Arôme**", "Un concentré de saveur, généralement à base de PG.", "Donne le goût au liquide. Dosé en pourcentage du volume."]
+ ]],
+ ["h2", "pg-vg", "Le ratio VG/PG"],
+ ["p", "Le ratio VG/PG indique quel pourcentage du liquide est du VG et quel pourcentage du PG. On l’écrit par exemple 70/30 (70 % VG, 30 % PG). Dans l’application, vous le saisissez comme [[Cílový poměr VG/PG (%)]]."],
+ ["table", ["Ratio", "Usage typique", "Caractère"], [
+  ["50/50", "Petits appareils, systèmes pod, inhalation indirecte.", "Saveur plus marquée, hit plus fort dans la gorge."],
+  ["70/30", "Appareils courants à tirage plus aéré.", "Vapeur et saveur équilibrées."],
+  ["80/20 et plus de VG", "Appareils conçus pour beaucoup de vapeur.", "Épais, doux, beaucoup de vapeur ; la saveur peut être plus feutrée."]
+ ]],
+ ["note", "info", "Tenez compte de l’appareil", "Tous les appareils ne supportent pas un liquide épais. Suivez la recommandation du fabricant. Un liquide trop épais peut mal imbiber la mèche."],
+ ["h2", "nikotin", "Nicotine et boosters"],
+ ["p", "La nicotine est ajoutée au liquide sous forme de **booster** – une solution de nicotine toute prête, de force connue (par exemple 20 mg/ml), dans du PG ou du VG. La force s’exprime en **mg/ml**."],
+ ["ul", ["La **nicotine cible** est la force du liquide fini. Le booster est dilué d’autant : un booster de 20 mg/ml donne par exemple 3 mg/ml après dilution.", "Plus le booster est fort, moins il en faut. Le booster doit toujours être plus fort que la nicotine cible.", "Un booster a sa propre part de VG/PG (par exemple 50/50). L’application en tient compte."]],
+ ["p", "La bonne force est personnelle. Les débutants commencent généralement bas et ajustent au besoin. La nicotine crée une dépendance."],
+ ["note", "info", "Sels de nicotine et nicotine classique", "Il existe deux sortes de nicotine : classique (freebase) et sels de nicotine. Pour le calcul des volumes, la seule différence est la force et le ratio VG/PG du booster que vous saisissez dans le stock. Utilisez le type recommandé pour votre appareil."],
+ ["h2", "aroma", "Arôme et dosage"],
+ ["p", "L’arôme se dose en pourcentage du volume final ([[Dávkování aroma (%)]]). Le bon pourcentage est fixé par le fabricant de l’arôme ; il se situe généralement autour de 5 à 20 %. Ne dépassez pas le dosage recommandé – le goût devient amer ou chimique."],
+ ["ul", ["La plupart des arômes sont à base de PG. Si un arôme est différent (par exemple à base de VG), saisissez sa [[Podíl VG (%)]] dans le stock.", "Pour chaque nouvel arôme, essayez d’abord un petit lot."]],
+ ["h2", "zrani", "Maturation (steeping)"],
+ ["p", "Un liquide fraîchement mélangé n’a pas encore son goût final. L’arôme a besoin de temps pour s’« harmoniser » avec la base. La durée varie : les saveurs fruitées n’ont souvent besoin que de quelques jours, les saveurs tabac, crémeuses et desserts de plusieurs semaines. La durée de maturation est enregistrée avec l’arôme dans le stock ([[Doba zrání (dní)]]) et l’application décompte les jours restants après la validation d’un lot."],
+ ["ul", ["Secouez bien le flacon après le mélange.", "Conservez-le fermé, au frais et à l’abri de la lumière.", "Étiquetez le flacon avec la date et la composition."]],
+ ["h2", "vybaveni", "Matériel et marche à suivre"],
+ ["ul", ["des flacons propres (idéalement foncés, avec bouchon de sécurité enfant),", "des seringues ou des mesures pour doser précisément en ml (une par ingrédient),", "des gants jetables et du papier absorbant,", "des étiquettes et un feutre pour la force de nicotine et la date,", "un support que cela ne dérange pas de tacher."]],
+ ["ol", ["Calculez la recette dans l’application (voir le chapitre [Démarrage rapide](%ROOT%rychly-start/?lang=%LANG%)).", "Mesurez le VG et le PG de la base, puis le booster et enfin l’arôme – exactement selon les étapes de l’application.", "Fermez le flacon et secouez-le bien.", "Étiquetez-le (nom, force de nicotine en mg/ml, date) et laissez maturer.", "Validez le mélange dans l’application pour déduire le stock."]],
+ ["h2", "bezpecnost", "Sécurité"],
+ ["note", "danger", "La nicotine est un poison", "La nicotine concentrée (booster) est dangereuse au contact de la peau, par ingestion ou par inhalation, surtout pour les enfants et les animaux. Travaillez avec des gants, gardez tout hors de portée des enfants et des animaux, et étiquetez clairement."],
+ ["ul", ["Essuyez immédiatement tout liquide renversé et nettoyez l’endroit. Lavez à l’eau et au savon la peau qui a été en contact avec le liquide.", "En cas de projection dans les yeux, rincez longuement à l’eau claire.", "En cas d’ingestion ou de symptômes d’intoxication (nausées, vertiges, maux de tête, pouls rapide), appelez immédiatement le numéro d’urgence **112** (ou votre centre antipoison).", "Ne conservez jamais de mélanges dans des contenants alimentaires ou de boissons.", "Ne mesurez pas la nicotine ou l’arôme lorsque vous êtes fatigué ou distrait."]],
+ ["note", "warn", "La loi et votre propre responsabilité", "Les règles relatives aux produits à base de nicotine varient d’un pays à l’autre. Le mélange est réservé à la consommation personnelle de personnes de 18 ans et plus. La vente ou la remise de liquides mélangés à d’autres personnes peut être réglementée par la loi. Renseignez-vous sur les règles de votre pays. Rappel : vous mélangez sous votre propre responsabilité – voir les [Mentions légales](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini-glossaire"],
+ ["table", ["Terme", "Signification"], [
+  ["Base", "Un mélange de PG et de VG (éventuellement avec de la nicotine) auquel on ajoute l’arôme."],
+  ["Booster", "Une solution de nicotine de force connue destinée à être ajoutée à une base."],
+  ["Maturation (steeping)", "Laisser reposer le liquide pour que les saveurs s’harmonisent."],
+  ["MTL / DL", "Styles de vapotage : inhalation indirecte (MTL) et directe dans les poumons (DL)."],
+  ["mg/ml", "Force de la nicotine : milligrammes de nicotine dans un millilitre de liquide."]
+ ]]
+]},
+pl: { title: "Podstawy mieszania", lead: "Czym jest e-liquid, z czego się składa i jak go bezpiecznie mieszać. Zacznij tutaj, jeśli dopiero zaczynasz.", blocks: [
+ ["h2", "co-je", "Z czego składa się e-liquid"],
+ ["p", "E-liquid to płyn do papierosa elektronicznego. Składa się z czterech rzeczy: **PG**, **VG**, **aromatu** i (opcjonalnie) **nikotyny**. Gotowy liquid możesz kupić albo zmieszać samodzielnie z poszczególnych składników. Kalkulator e-liquidów pomaga dokładnie wyliczyć, ile czego odmierzyć."],
+ ["table", ["Składnik", "Co to jest", "Do czego służy"], [
+  ["**PG** (glikol propylenowy)", "Rzadka, przejrzysta ciecz bez wyraźnego smaku.", "Dobrze niesie smak i daje mocniejsze „uderzenie” w gardle. Mniej pary."],
+  ["**VG** (gliceryna roślinna)", "Gęstsza, lekko słodkawa ciecz.", "Daje dużo pary i łagodniejsze odczucie. Jest gęstsza, więc wolniej wsiąka w knot."],
+  ["**Nikotyna**", "Substancja czynna, dostarczana jako stężony roztwór (booster).", "Określa moc liquidu. Można ją pominąć (0 mg/ml)."],
+  ["**Aromat**", "Koncentrat smaku, zwykle na bazie PG.", "Nadaje liquidowi smak. Dozowany w procentach objętości."]
+ ]],
+ ["h2", "pg-vg", "Proporcja VG/PG"],
+ ["p", "Proporcja VG/PG mówi, ile procent liquidu stanowi VG, a ile PG. Zapisuje się ją na przykład jako 70/30 (70 % VG, 30 % PG). W aplikacji wpisujesz ją jako [[Cílový poměr VG/PG (%)]]."],
+ ["table", ["Proporcja", "Typowe zastosowanie", "Charakter"], [
+  ["50/50", "Mniejsze urządzenia, systemy pod, inhalacja usta–płuca.", "Wyraźniejszy smak, mocniejsze uderzenie w gardle."],
+  ["70/30", "Typowe urządzenia z większym przepływem powietrza.", "Zrównoważona para i smak."],
+  ["80/20 i więcej VG", "Urządzenia do dużej ilości pary.", "Gęsty, łagodny, dużo pary; smak może być bardziej przytłumiony."]
+ ]],
+ ["note", "info", "Uwaga na urządzenie", "Nie każde urządzenie poradzi sobie z gęstym liquidem. Stosuj się do zaleceń producenta urządzenia. Zbyt gęsty liquid może słabo wsiąkać w knot."],
+ ["h2", "nikotin", "Nikotyna i booster"],
+ ["p", "Nikotynę dodaje się do liquidu jako **booster** – gotowy roztwór nikotyny o znanej mocy (na przykład 20 mg/ml) w PG lub VG. Moc podaje się w **mg/ml**."],
+ ["ul", ["**Docelowa nikotyna** to moc gotowego liquidu. Booster się w nim rozcieńcza, więc booster 20 mg/ml da po rozcieńczeniu np. 3 mg/ml.", "Im mocniejszy booster, tym mniej go potrzeba. Booster musi być zawsze mocniejszy niż docelowa nikotyna.", "Booster ma własny udział VG/PG (np. 50/50). Aplikacja go uwzględnia."]],
+ ["p", "Jaka moc jest właściwa, to sprawa indywidualna. Początkujący zwykle zaczynają nisko i w razie potrzeby korygują. Nikotyna uzależnia."],
+ ["note", "info", "Sól nikotynowa i klasyczna nikotyna", "Istnieją dwa rodzaje nikotyny: klasyczna (freebase) i sól nikotynowa. Przy obliczaniu objętości różnią się tylko mocą i proporcją VG/PG boostera, które wpisujesz w magazynie. Używaj rodzaju zalecanego dla Twojego urządzenia."],
+ ["h2", "aroma", "Aromat i dozowanie"],
+ ["p", "Aromat dozuje się w procentach objętości końcowej ([[Dávkování aroma (%)]]). Właściwy procent określa producent aromatu; zwykle mieści się mniej więcej w przedziale 5–20 %. Nie przekraczaj zalecanego dozowania – smak stanie się gorzki lub chemiczny."],
+ ["ul", ["Większość aromatów jest na bazie PG. Jeśli aromat jest inny (np. na bazie VG), wpisz w magazynie jego [[Podíl VG (%)]].", "Każdy nowy smak najpierw wypróbuj w małej partii."]],
+ ["h2", "zrani", "Leżakowanie (steeping)"],
+ ["p", "Świeżo zmieszany liquid nie ma jeszcze ostatecznego smaku. Aromat potrzebuje czasu, aby połączyć się z bazą. Czas leżakowania bywa różny: smaki owocowe często potrzebują tylko kilku dni, tytoniowe, kremowe i deserowe nawet kilku tygodni. Czas leżakowania zapisuje się przy aromacie w magazynie ([[Doba zrání (dní)]]), a aplikacja po potwierdzeniu partii odlicza pozostałe dni."],
+ ["ul", ["Po zmieszaniu dokładnie wstrząśnij butelką.", "Przechowuj ją zamkniętą w ciemnym, chłodnym miejscu.", "Oznacz butelkę datą i składem."]],
+ ["h2", "vybaveni", "Sprzęt i postępowanie"],
+ ["ul", ["czyste butelki (najlepiej ciemne, z zabezpieczeniem przed dziećmi),", "strzykawki lub miarki do dokładnego odmierzania w ml (osobna dla każdego składnika),", "rękawiczki jednorazowe i ręczniki papierowe,", "etykiety i marker do oznaczenia mocy nikotyny i daty,", "podkładka, którą można ewentualnie zabrudzić."]],
+ ["ol", ["Wylicz recepturę w aplikacji (zobacz rozdział [Szybki start](%ROOT%rychly-start/?lang=%LANG%)).", "Odmierz VG i PG bazy, potem booster, a na końcu aromat – dokładnie według kroków w aplikacji.", "Zamknij butelkę i dokładnie nią wstrząśnij.", "Oznacz ją (nazwa, moc nikotyny w mg/ml, data) i zostaw do leżakowania.", "Potwierdź mieszanie w aplikacji, aby odjąć zapasy z magazynu."]],
+ ["h2", "bezpecnost", "Bezpieczeństwo"],
+ ["note", "danger", "Nikotyna jest trucizną", "Stężona nikotyna (booster) jest niebezpieczna przy kontakcie ze skórą, połknięciu lub wdychaniu, zwłaszcza dla dzieci i zwierząt. Pracuj w rękawiczkach, trzymaj wszystko poza zasięgiem dzieci i zwierząt i wyraźnie oznaczaj."],
+ ["ul", ["Rozlany liquid natychmiast wytrzyj i umyj miejsce. Skórę, która miała kontakt z liquidem, umyj wodą z mydłem.", "Po dostaniu się do oczu płucz je długo czystą wodą.", "Po połknięciu lub przy objawach zatrucia (nudności, zawroty głowy, ból głowy, szybkie tętno) natychmiast zadzwoń pod numer alarmowy **112** (lub do ośrodka zatruć).", "Nigdy nie przechowuj mieszanek w pojemnikach po żywności lub napojach.", "Nie odmierzaj nikotyny ani aromatu, gdy jesteś zmęczony lub rozproszony."]],
+ ["note", "warn", "Prawo i własna odpowiedzialność", "Przepisy dotyczące produktów z nikotyną różnią się w poszczególnych krajach. Mieszanie jest przeznaczone wyłącznie na własny użytek osób od 18 roku życia. Sprzedaż lub przekazywanie zmieszanych liquidów innym osobom może być regulowane prawem. Dowiedz się, jakie przepisy obowiązują w Twoim kraju. Pamiętaj: mieszasz na własną odpowiedzialność – zobacz [Informacje prawne](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini słowniczek"],
+ ["table", ["Pojęcie", "Znaczenie"], [
+  ["Baza", "Mieszanka PG i VG (ewentualnie z nikotyną), do której dodaje się aromat."],
+  ["Booster", "Roztwór nikotyny o znanej mocy przeznaczony do dodania do bazy."],
+  ["Leżakowanie (steeping)", "Odstawienie liquidu, aby smak się połączył."],
+  ["MTL / DL", "Style vapowania: usta–płuca (MTL) i bezpośrednio do płuc (DL)."],
+  ["mg/ml", "Moc nikotyny: miligramy nikotyny w jednym mililitrze liquidu."]
+ ]]
+]},
+es: { title: "Fundamentos de la mezcla", lead: "Qué es un e-liquid, de qué está hecho y cómo mezclarlo con seguridad. Empieza aquí si eres nuevo.", blocks: [
+ ["h2", "co-je", "De qué se compone un e-liquid"],
+ ["p", "El e-liquid es el líquido de un cigarrillo electrónico. Se compone de cuatro cosas: **PG**, **VG**, **aroma** y (opcionalmente) **nicotina**. Puedes comprar un líquido ya hecho o mezclar el tuyo con los ingredientes por separado. La Calculadora de e-liquids te ayuda a calcular con exactitud cuánto medir de cada uno."],
+ ["table", ["Ingrediente", "Qué es", "Para qué sirve"], [
+  ["**PG** (propilenglicol)", "Un líquido fluido y transparente casi sin sabor.", "Transporta bien el sabor y da un «golpe» más fuerte en la garganta. Menos vapor."],
+  ["**VG** (glicerina vegetal)", "Un líquido más espeso y ligeramente dulce.", "Produce mucho vapor y una sensación más suave. Al ser más espeso, empapa la mecha más despacio."],
+  ["**Nicotina**", "La sustancia activa, suministrada como solución concentrada (booster).", "Determina la potencia del líquido. Se puede omitir (0 mg/ml)."],
+  ["**Aroma**", "Un concentrado de sabor, normalmente a base de PG.", "Da el sabor al líquido. Se dosifica como porcentaje del volumen."]
+ ]],
+ ["h2", "pg-vg", "La proporción VG/PG"],
+ ["p", "La proporción VG/PG indica qué porcentaje del líquido es VG y cuál es PG. Se escribe, por ejemplo, 70/30 (70 % VG, 30 % PG). En la aplicación la introduces como [[Cílový poměr VG/PG (%)]]."],
+ ["table", ["Proporción", "Uso típico", "Carácter"], [
+  ["50/50", "Dispositivos pequeños, sistemas pod, inhalación boca-pulmón.", "Sabor más marcado, golpe más fuerte en la garganta."],
+  ["70/30", "Dispositivos habituales con más flujo de aire.", "Vapor y sabor equilibrados."],
+  ["80/20 y más VG", "Dispositivos pensados para mucho vapor.", "Espeso, suave, mucho vapor; el sabor puede ser más apagado."]
+ ]],
+ ["note", "info", "Ojo con tu dispositivo", "No todos los dispositivos aguantan un líquido espeso. Sigue la recomendación del fabricante. Un líquido demasiado espeso puede empapar mal la mecha."],
+ ["h2", "nikotin", "Nicotina y boosters"],
+ ["p", "La nicotina se añade al líquido como **booster**: una solución de nicotina ya preparada, de potencia conocida (por ejemplo 20 mg/ml), en PG o VG. La potencia se expresa en **mg/ml**."],
+ ["ul", ["La **nicotina objetivo** es la potencia del líquido terminado. El booster se diluye con ella, así que un booster de 20 mg/ml da, por ejemplo, 3 mg/ml tras diluirse.", "Cuanto más fuerte es el booster, menos necesitas. El booster debe ser siempre más fuerte que la nicotina objetivo.", "Un booster tiene su propia proporción VG/PG (por ejemplo 50/50). La aplicación la tiene en cuenta."]],
+ ["p", "La potencia adecuada es personal. Los principiantes suelen empezar bajo y ajustar según lo necesiten. La nicotina crea adicción."],
+ ["note", "info", "Sales de nicotina y nicotina clásica", "Hay dos tipos de nicotina: clásica (freebase) y sales de nicotina. Para el cálculo de volúmenes solo se diferencian en la potencia y la proporción VG/PG del booster que introduces en el inventario. Usa el tipo recomendado para tu tipo de dispositivo."],
+ ["h2", "aroma", "Aroma y dosis"],
+ ["p", "El aroma se dosifica como porcentaje del volumen final ([[Dávkování aroma (%)]]). El porcentaje adecuado lo fija el fabricante del aroma; suele rondar entre el 5 y el 20 %. No superes la dosis recomendada: el sabor se vuelve amargo o químico."],
+ ["ul", ["La mayoría de los aromas son a base de PG. Si un aroma es distinto (por ejemplo a base de VG), introduce su [[Podíl VG (%)]] en el inventario.", "Con cada sabor nuevo, prueba primero un lote pequeño."]],
+ ["h2", "zrani", "Maduración (steeping)"],
+ ["p", "Un líquido recién mezclado todavía no tiene su sabor definitivo. El aroma necesita tiempo para integrarse con la base. El tiempo varía: los sabores afrutados suelen necesitar solo unos días; los de tabaco, cremosos y de postre, incluso varias semanas. El tiempo de maduración se guarda con el aroma en el inventario ([[Doba zrání (dní)]]) y la aplicación cuenta los días restantes tras confirmar un lote."],
+ ["ul", ["Agita bien el frasco después de mezclar.", "Guárdalo cerrado en un lugar oscuro y fresco.", "Etiqueta el frasco con la fecha y la composición."]],
+ ["h2", "vybaveni", "Material y procedimiento"],
+ ["ul", ["frascos limpios (mejor oscuros, con tapón de seguridad para niños),", "jeringas o vasos medidores para medir con exactitud en ml (uno por ingrediente),", "guantes desechables y papel de cocina,", "etiquetas y rotulador para la potencia de nicotina y la fecha,", "una base que no importe manchar."]],
+ ["ol", ["Calcula la receta en la aplicación (consulta el capítulo [Inicio rápido](%ROOT%rychly-start/?lang=%LANG%)).", "Mide el VG y el PG de la base, luego el booster y por último el aroma, siguiendo exactamente los pasos de la aplicación.", "Cierra el frasco y agítalo bien.", "Etiquétalo (nombre, potencia de nicotina en mg/ml, fecha) y déjalo madurar.", "Confirma la mezcla en la aplicación para descontar el inventario."]],
+ ["h2", "bezpecnost", "Seguridad"],
+ ["note", "danger", "La nicotina es un veneno", "La nicotina concentrada (booster) es peligrosa por contacto con la piel, por ingestión o por inhalación, sobre todo para niños y animales. Trabaja con guantes, mantén todo fuera del alcance de niños y animales y etiqueta con claridad."],
+ ["ul", ["Limpia de inmediato el líquido derramado y lava la zona. Lava con agua y jabón la piel que haya tocado el líquido.", "Si entra en los ojos, enjuágalos durante mucho tiempo con agua limpia.", "Si se ingiere o hay síntomas de intoxicación (náuseas, mareo, dolor de cabeza, pulso acelerado), llama de inmediato al número de emergencias **112** (o a tu centro de toxicología).", "Nunca guardes mezclas en envases de alimentos o bebidas.", "No midas nicotina ni aroma cuando estés cansado o distraído."]],
+ ["note", "warn", "La ley y tu propia responsabilidad", "Las normas sobre productos con nicotina varían de un país a otro. La mezcla está destinada solo al consumo personal de mayores de 18 años. La venta o entrega de líquidos mezclados a otras personas puede estar regulada por ley. Infórmate de las normas de tu país. Recuerda: mezclas bajo tu propia responsabilidad; consulta el [Aviso legal](%ROOT%pravni/?lang=%LANG%)."],
+ ["h2", "slovnicek", "Mini glosario"],
+ ["table", ["Término", "Significado"], [
+  ["Base", "Una mezcla de PG y VG (posiblemente con nicotina) a la que se añade el aroma."],
+  ["Booster", "Una solución de nicotina de potencia conocida para añadir a una base."],
+  ["Maduración (steeping)", "Dejar reposar el líquido para que el sabor se integre."],
+  ["MTL / DL", "Estilos de vapeo: boca-pulmón (MTL) y directo al pulmón (DL)."],
+  ["mg/ml", "Potencia de la nicotina: miligramos de nicotina en un mililitro de líquido."]
+ ]]
+]}
+};
