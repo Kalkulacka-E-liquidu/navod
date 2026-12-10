@@ -3,10 +3,18 @@
 Statický web (čisté HTML/CSS/JS) pro GitHub Pages. Návod ve 6 jazycích (cs, en, de, fr, pl, es).
 
 - `index.html` – rozcestník
+- `novinky/` – Co je nového (seznam změn se načítá z `latest.json` v repozitáři **aktualizace**)
 - `zaklady/`, `rychly-start/`, `aplikace/`, `parametry/`, `ucet/`, `pravni/` – kapitoly
 - `instalace/` – mobilní průvodce přidáním na plochu telefonu (iOS + Android)
-- `tisk/` – celý návod na jedné stránce
-- `pdf/` – PDF ke stažení
+- `tisk/` – celý návod na jedné stránce, `pdf/` – PDF ke stažení
 - `assets/js/content/` – texty kapitol (všechny jazyky), `assets/js/terms.js` – názvy prvků aplikace
+- `assets/man/<jazyk>/` – snímky obrazovek
+
+## Nová verze programu
+
+1. Číslo verze se mění jen v `assets/js/site.js` (`var VERSION`). V textech se píše `{V}`.
+2. Změny verze se nepíšou do návodu – kapitola Co je nového je čte z `latest.json`.
+3. Snímky obrazovek a PDF se vytvářejí automaticky nástroji v projektu desktop:
+   `python tools/navod_screens.py <návod>/assets/man` a `python tools/navod_pdf.py <návod>`.
 
 Kontakt: kalkulacka.eliquidu@seznam.cz

@@ -3,6 +3,9 @@
   "use strict";
   var DOC = document.documentElement, ROOT = DOC.getAttribute("data-root") || "./", CH = DOC.getAttribute("data-chapter") || "hub", PRINT = DOC.hasAttribute("data-print");
   var APP_URL = "https://kalkulacka-e-liquidu-web.onrender.com/";
+  // Číslo verze programu – JEDINÉ místo v návodu. V textech se píše {V}.
+  var VERSION = "2.7";
+  var LATEST_URL = "https://raw.githubusercontent.com/Kalkulacka-E-liquidu/aktualizace/main/latest.json";
   var LANGS = [{ code: "cs", name: "Čeština" }, { code: "en", name: "English" }, { code: "de", name: "Deutsch" }, { code: "fr", name: "Français" }, { code: "pl", name: "Polski" }, { code: "es", name: "Español" }];
   var FLAGS = {
     cs: '<rect width="30" height="20" fill="#fff"/><path d="M0 10H30V20H0Z" fill="#d7141a"/><path d="M0 0L15 10L0 20Z" fill="#11457e"/>',
@@ -13,13 +16,14 @@
     es: '<rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/>'
   };
   var S = {
-    cs: { menu: "Menu", contents: "Obsah kapitoly", chapters: "Kapitoly", next: "Další kapitola", prev: "Předchozí kapitola", home: "Návod", open: "Otevřít aplikaci", pdf: "Stáhnout návod (PDF)", disc: "Právní upozornění", discT: "Kalkulačka slouží jako pomůcka. Autor nenese odpovědnost za způsob míchání, za škody ani za chybné výpočty – podrobně v kapitole Právní upozornění.", age: "Pouze pro osoby starší 18 let.", contact: "Kontakt", top: "Nahoru", doc: "Kalkulačka E-liquidů 2.6 – návod", cover: "Uživatelský návod", ver: "Verze 2.6", read: "Otevřít kapitolu", zoom: "Zvětšit", tap: "Kliknutím obrázek zvětšíte" },
-    en: { menu: "Menu", contents: "On this page", chapters: "Chapters", next: "Next chapter", prev: "Previous chapter", home: "Manual", open: "Open the app", pdf: "Download manual (PDF)", disc: "Legal notice", discT: "The calculator is an aid only. The author accepts no responsibility for how you mix, for any harm or for incorrect calculations – see the Legal notice chapter.", age: "For persons aged 18 and over only.", contact: "Contact", top: "Back to top", doc: "E-liquid Calculator 2.6 – manual", cover: "User manual", ver: "Version 2.6", read: "Open chapter", zoom: "Enlarge", tap: "Click an image to enlarge it" },
-    de: { menu: "Menü", contents: "Auf dieser Seite", chapters: "Kapitel", next: "Nächstes Kapitel", prev: "Vorheriges Kapitel", home: "Anleitung", open: "App öffnen", pdf: "Anleitung herunterladen (PDF)", disc: "Rechtliche Hinweise", discT: "Der Rechner ist nur ein Hilfsmittel. Der Autor übernimmt keine Verantwortung für die Art des Mischens, für Schäden oder fehlerhafte Berechnungen – Details im Kapitel Rechtliche Hinweise.", age: "Nur für Personen ab 18 Jahren.", contact: "Kontakt", top: "Nach oben", doc: "E-Liquid-Rechner 2.6 – Anleitung", cover: "Benutzerhandbuch", ver: "Version 2.6", read: "Kapitel öffnen", zoom: "Vergrößern", tap: "Zum Vergrößern auf ein Bild klicken" },
-    fr: { menu: "Menu", contents: "Dans cette page", chapters: "Chapitres", next: "Chapitre suivant", prev: "Chapitre précédent", home: "Guide", open: "Ouvrir l’application", pdf: "Télécharger le guide (PDF)", disc: "Mentions légales", discT: "Le calculateur n’est qu’une aide. L’auteur n’assume aucune responsabilité quant à la façon de mélanger, aux dommages ou aux erreurs de calcul – voir le chapitre Mentions légales.", age: "Réservé aux personnes de 18 ans et plus.", contact: "Contact", top: "Haut de page", doc: "Calculateur d’e-liquides 2.6 – guide", cover: "Guide d’utilisation", ver: "Version 2.6", read: "Ouvrir le chapitre", zoom: "Agrandir", tap: "Cliquez sur une image pour l’agrandir" },
-    pl: { menu: "Menu", contents: "Na tej stronie", chapters: "Rozdziały", next: "Następny rozdział", prev: "Poprzedni rozdział", home: "Poradnik", open: "Otwórz aplikację", pdf: "Pobierz poradnik (PDF)", disc: "Informacje prawne", discT: "Kalkulator jest tylko pomocą. Autor nie ponosi odpowiedzialności za sposób mieszania, za szkody ani za błędne obliczenia – szczegóły w rozdziale Informacje prawne.", age: "Wyłącznie dla osób od 18 roku życia.", contact: "Kontakt", top: "Do góry", doc: "Kalkulator e-liquidów 2.6 – poradnik", cover: "Instrukcja użytkownika", ver: "Wersja 2.6", read: "Otwórz rozdział", zoom: "Powiększ", tap: "Kliknij obraz, aby go powiększyć" },
-    es: { menu: "Menú", contents: "En esta página", chapters: "Capítulos", next: "Capítulo siguiente", prev: "Capítulo anterior", home: "Manual", open: "Abrir la aplicación", pdf: "Descargar el manual (PDF)", disc: "Aviso legal", discT: "La calculadora es solo una ayuda. El autor no asume responsabilidad por la forma de mezclar, por daños ni por cálculos erróneos; detalles en el capítulo Aviso legal.", age: "Solo para mayores de 18 años.", contact: "Contacto", top: "Subir", doc: "Calculadora de e-liquids 2.6 – manual", cover: "Manual de usuario", ver: "Versión 2.6", read: "Abrir capítulo", zoom: "Ampliar", tap: "Haz clic en una imagen para ampliarla" }
+    cs: { menu: "Menu", contents: "Obsah kapitoly", chapters: "Kapitoly", next: "Další kapitola", prev: "Předchozí kapitola", home: "Návod", open: "Otevřít aplikaci", pdf: "Stáhnout návod (PDF)", disc: "Právní upozornění", discT: "Kalkulačka slouží jako pomůcka. Autor nenese odpovědnost za způsob míchání, za škody ani za chybné výpočty – podrobně v kapitole Právní upozornění.", age: "Pouze pro osoby starší 18 let.", contact: "Kontakt", top: "Nahoru", doc: "Kalkulačka E-liquidů {V} – návod", cover: "Uživatelský návod", ver: "Verze {V}", read: "Otevřít kapitolu", zoom: "Zvětšit", tap: "Kliknutím obrázek zvětšíte" },
+    en: { menu: "Menu", contents: "On this page", chapters: "Chapters", next: "Next chapter", prev: "Previous chapter", home: "Manual", open: "Open the app", pdf: "Download manual (PDF)", disc: "Legal notice", discT: "The calculator is an aid only. The author accepts no responsibility for how you mix, for any harm or for incorrect calculations – see the Legal notice chapter.", age: "For persons aged 18 and over only.", contact: "Contact", top: "Back to top", doc: "E-liquid Calculator {V} – manual", cover: "User manual", ver: "Version {V}", read: "Open chapter", zoom: "Enlarge", tap: "Click an image to enlarge it" },
+    de: { menu: "Menü", contents: "Auf dieser Seite", chapters: "Kapitel", next: "Nächstes Kapitel", prev: "Vorheriges Kapitel", home: "Anleitung", open: "App öffnen", pdf: "Anleitung herunterladen (PDF)", disc: "Rechtliche Hinweise", discT: "Der Rechner ist nur ein Hilfsmittel. Der Autor übernimmt keine Verantwortung für die Art des Mischens, für Schäden oder fehlerhafte Berechnungen – Details im Kapitel Rechtliche Hinweise.", age: "Nur für Personen ab 18 Jahren.", contact: "Kontakt", top: "Nach oben", doc: "E-Liquid-Rechner {V} – Anleitung", cover: "Benutzerhandbuch", ver: "Version {V}", read: "Kapitel öffnen", zoom: "Vergrößern", tap: "Zum Vergrößern auf ein Bild klicken" },
+    fr: { menu: "Menu", contents: "Dans cette page", chapters: "Chapitres", next: "Chapitre suivant", prev: "Chapitre précédent", home: "Guide", open: "Ouvrir l’application", pdf: "Télécharger le guide (PDF)", disc: "Mentions légales", discT: "Le calculateur n’est qu’une aide. L’auteur n’assume aucune responsabilité quant à la façon de mélanger, aux dommages ou aux erreurs de calcul – voir le chapitre Mentions légales.", age: "Réservé aux personnes de 18 ans et plus.", contact: "Contact", top: "Haut de page", doc: "Calculateur d’e-liquides {V} – guide", cover: "Guide d’utilisation", ver: "Version {V}", read: "Ouvrir le chapitre", zoom: "Agrandir", tap: "Cliquez sur une image pour l’agrandir" },
+    pl: { menu: "Menu", contents: "Na tej stronie", chapters: "Rozdziały", next: "Następny rozdział", prev: "Poprzedni rozdział", home: "Poradnik", open: "Otwórz aplikację", pdf: "Pobierz poradnik (PDF)", disc: "Informacje prawne", discT: "Kalkulator jest tylko pomocą. Autor nie ponosi odpowiedzialności za sposób mieszania, za szkody ani za błędne obliczenia – szczegóły w rozdziale Informacje prawne.", age: "Wyłącznie dla osób od 18 roku życia.", contact: "Kontakt", top: "Do góry", doc: "Kalkulator e-liquidów {V} – poradnik", cover: "Instrukcja użytkownika", ver: "Wersja {V}", read: "Otwórz rozdział", zoom: "Powiększ", tap: "Kliknij obraz, aby go powiększyć" },
+    es: { menu: "Menú", contents: "En esta página", chapters: "Capítulos", next: "Capítulo siguiente", prev: "Capítulo anterior", home: "Manual", open: "Abrir la aplicación", pdf: "Descargar el manual (PDF)", disc: "Aviso legal", discT: "La calculadora es solo una ayuda. El autor no asume responsabilidad por la forma de mezclar, por daños ni por cálculos erróneos; detalles en el capítulo Aviso legal.", age: "Solo para mayores de 18 años.", contact: "Contacto", top: "Subir", doc: "Calculadora de e-liquids {V} – manual", cover: "Manual de usuario", ver: "Versión {V}", read: "Abrir capítulo", zoom: "Ampliar", tap: "Haz clic en una imagen para ampliarla" }
   };
+  Object.keys(S).forEach(function (l) { Object.keys(S[l]).forEach(function (k) { S[l][k] = String(S[l][k]).replace(/\{V\}/g, VERSION); }); });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var state = { lang: "cs" };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -29,7 +33,7 @@
     return t;
   }
   function inline(s) {   // [[UI termín]], **tučně**, `kód`, [text](url), {mail}
-    return esc(s)
+    return esc(String(s).replace(/\{V\}/g, VERSION))
       .replace(/\[\[(.+?)\]\]/g, function (m, k) { return '<b class="ui">' + esc(term(k.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'))) + "</b>"; })
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/`(.+?)`/g, "<code>$1</code>")
@@ -63,6 +67,7 @@
   };
   function gi(n, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + GL[n] + "</svg>"; }
   var CHM = {   // barva, ikona a náhled každé kapitoly
+    "novinky": { c: "#ff5f7e", i: "bolt", p: "update" },
     "zaklady": { c: "#37e08a", i: "flask", p: null },
     "rychly-start": { c: "#ff9f43", i: "bolt", p: "gate" },
     "aplikace": { c: "#3b9bff", i: "screen", p: "dash" },
@@ -88,8 +93,26 @@
       else if (t === "table") out.push('<div class="tw"><table><thead><tr>' + b[1].map(function (h) { return "<th>" + inline(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + b[2].map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
       else if (t === "img") out.push('<figure class="' + (b[1] === "gate" ? "portrait" : "") + '"><a class="shot" href="' + img(b[1]) + '" target="_blank" rel="noopener"><img src="' + img(b[1]) + '" alt="' + esc(b[2]) + '" loading="lazy"></a><figcaption><span>' + inline(b[3] || b[2]) + '</span><a class="zoom" href="' + img(b[1]) + '" target="_blank" rel="noopener">' + gi("zoom") + esc(S[state.lang].zoom) + "</a></figcaption></figure>");
       else if (t === "html") out.push(b[1]);
+      else if (t === "news") { out.push('<div class="note info news" data-news="1">' + svg("info") + '<div><strong class="nt">' + inline(b[1]) + '</strong><p class="news-body">' + inline(b[2]) + "</p></div></div>"); setTimeout(loadNews, 0); }
     });
     return out.join("\n");
+  }
+  var newsCache = null;
+  function loadNews() {
+    var boxes = document.querySelectorAll('[data-news]'); if (!boxes.length) return;
+    var paint = function (d) {
+      var notes = d && d.notes ? (d.notes[state.lang] || d.notes.cs || "") : "";
+      var date = d && d.date ? new Date(d.date + "T12:00:00").toLocaleDateString(state.lang) : "";
+      Array.prototype.forEach.call(boxes, function (b) {
+        var t = b.querySelector(".nt"), body = b.querySelector(".news-body");
+        if (!d) return;
+        t.textContent = t.textContent.replace(/\s*[\d.]+\s*$/, "") + " " + d.version + (date ? " · " + date : "");
+        body.outerHTML = '<ul class="news-list">' + notes.split(/\n+/).filter(Boolean).map(function (x) { return "<li>" + esc(x.replace(/^[•\-]\s*/, "")) + "</li>"; }).join("") + "</ul>";
+      });
+    };
+    if (newsCache) return paint(newsCache);
+    fetch(LATEST_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.version) { newsCache = d; paint(d); } }).catch(function () {});
   }
   function hub() { return window.MAN.hub[state.lang]; }
   function chapters() { return hub().chapters; }         // [[slug, title, desc], ...]
@@ -100,7 +123,7 @@
     var L = S[state.lang];
     var cur = LANGS.filter(function (l) { return l.code === state.lang; })[0];
     return '<div class="bg" aria-hidden="true"></div><header class="top"><div class="wrap top-in">' +
-      '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">2.6</span></a>' +
+      '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">' + VERSION + '</span></a>' +
       '<nav class="top-nav"><a class="btn sm" href="' + ROOT + '?lang=' + state.lang + '">' + gi("book") + "<span>" + esc(L.home) + '</span></a><a class="btn sm primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a></nav>' +
       '<div class="right">' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
       '<div class="lang" id="langWrap"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">' + flag(state.lang) + "<span>" + esc(cur.name) + '</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' +
