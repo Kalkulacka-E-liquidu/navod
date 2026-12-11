@@ -13,7 +13,7 @@ cs: { title: "Účet, zálohy a řešení potíží", lead: "Lokální a ONLINE 
  ["ol", ["**Registrace:** zadejte e-mail a heslo. Na e-mail přijde zpráva s ověřením. Dokud adresu neověříte, nelze se přihlásit. Nepřišla-li zpráva, zkontrolujte složku nevyžádané pošty a nechte si poslat nový ověřovací e-mail.", "**Přihlášení:** e-mail a heslo. Volbou „Zapamatovat e-mail“ se adresa předvyplní příště.", "**Zapomenuté heslo:** na přihlašovací obrazovce zvolte odkaz „Zapomenuté heslo?“. Na e-mail přijde kód pro obnovu hesla s omezenou platností (nejvýše 15 minut).", "**Změna hesla nebo e-mailu:** v [[Nastavení]], část Účet a zabezpečení (jen v ONLINE režimu)."]],
  ["note", "info", "Místní data a nový účet", "Pokud se na počítači s lokálními daty přihlásíte k novému ONLINE účtu, aplikace se zeptá, zda lokální data přenést do účtu. Přenos je chráněn: pokud nový účet už nějaká data obsahuje, aplikace nic nepřepíše."],
  ["h2", "synchronizace", "Synchronizace počítač ↔ telefon"],
- ["ul", ["V ONLINE režimu se změny odesílají na server a ostatní zařízení je převezmou. Počítač i telefon tak vždy pracují s jednou společnou databází.", "Stav vidíte vpravo nahoře u [[Synchronizace]] a [[Účet]].", "Pokud se zařízení po změně nepodařilo hned synchronizovat, aplikace ukáže, že místní změna čeká na odeslání."]],
+ ["ul", ["V ONLINE režimu se změny odesílají na server a ostatní zařízení je převezmou. Počítač i telefon tak vždy pracují s jednou společnou databází.", "Stav vidíte vpravo nahoře na kartě [[Účet]] – barevná tečka: zelená = synchronizováno, modrá = probíhá, oranžová = bez připojení, červená = chyba.", "Pokud se zařízení po změně nepodařilo hned synchronizovat, aplikace ukáže, že místní změna čeká na odeslání."]],
  ["note", "warn", "Konflikt dat", "Když byly data změněny na dvou místech současně, aplikace **nic automaticky nepřepíše** a ohlásí konflikt. Nejprve si vytvořte zálohu a pak rozhodněte, která databáze se má zachovat."],
  ["h2", "zalohy", "Zálohy"],
  ["p", "V [[Nastavení]], část Záloha a obnova, najdete:"],
@@ -31,7 +31,7 @@ cs: { title: "Účet, zálohy a řešení potíží", lead: "Lokální a ONLINE 
   ["Nelze se přihlásit, e-mail nedorazil", "Adresa nebyla ověřena nebo zpráva skončila v nevyžádané poště.", "Zkontrolujte nevyžádanou poštu a nechte poslat nový ověřovací e-mail."],
   ["Zapomenuté heslo", "–", "Použijte „Zapomenuté heslo?“ a zadejte kód z e-mailu (platí nejvýše 15 minut)."],
   ["Stránka se dlouho načítá", "Server se po nečinnosti probouzí.", "Počkejte až minutu."],
-  ["Telefon a počítač ukazují jiná data", "Neproběhla synchronizace, nebo je konflikt.", "Zkontrolujte ukazatel [[Synchronizace]], vytvořte zálohu a vyřešte konflikt."]
+  ["Telefon a počítač ukazují jiná data", "Neproběhla synchronizace, nebo je konflikt.", "Zkontrolujte barevnou tečku na kartě [[Účet]] (kliknutím otevřete Kontrolu synchronizace), vytvořte zálohu a vyřešte konflikt."]
  ]],
  ["p", "Pokud problém nevyřeší nic z výše uvedeného, napište na adresu uvedenou v kapitole [Právní upozornění a kontakt](%ROOT%pravni/?lang=%LANG%)."]
 ]},
@@ -48,7 +48,7 @@ en: { title: "Account, backups and troubleshooting", lead: "Local and ONLINE mod
  ["ol", ["**Registration:** enter an e-mail and a password. A verification message arrives by e-mail. Until you verify the address you cannot log in. If the message does not arrive, check your spam folder and have a new verification e-mail sent.", "**Login:** e-mail and password. With “Remember email” the address is pre-filled next time.", "**Forgotten password:** on the login screen choose the “Forgot password?” link. A password-reset code with limited validity (at most 15 minutes) arrives by e-mail.", "**Changing the password or e-mail:** in [[Nastavení]], the Account and security section (ONLINE mode only)."]],
  ["note", "info", "Local data and a new account", "If, on a computer that holds local data, you log in to a new ONLINE account, the app asks whether to transfer the local data into the account. The transfer is protected: if the new account already contains data, the app overwrites nothing."],
  ["h2", "synchronizace", "Synchronization computer ↔ phone"],
- ["ul", ["In ONLINE mode changes are sent to the server and the other devices pick them up. The computer and the phone therefore always work with one shared database.", "You see the status at the top right at [[Synchronizace]] and [[Účet]].", "If a device could not synchronize right after a change, the app shows that the local change is waiting to be sent."]],
+ ["ul", ["In ONLINE mode changes are sent to the server and the other devices pick them up. The computer and the phone therefore always work with one shared database.", "You see the status at the top right on the [[Účet]] card – coloured dot: green = synchronized, blue = in progress, orange = no connection, red = error.", "If a device could not synchronize right after a change, the app shows that the local change is waiting to be sent."]],
  ["note", "warn", "Data conflict", "When data was changed in two places at the same time, the app **overwrites nothing automatically** and reports a conflict. First create a backup, then decide which database to keep."],
  ["h2", "zalohy", "Backups"],
  ["p", "In [[Nastavení]], the Backup and restore section, you will find:"],
@@ -66,7 +66,7 @@ en: { title: "Account, backups and troubleshooting", lead: "Local and ONLINE mod
   ["Cannot log in, the e-mail did not arrive", "The address was not verified or the message landed in spam.", "Check your spam folder and have a new verification e-mail sent."],
   ["Forgotten password", "–", "Use “Forgot password?” and enter the code from the e-mail (valid at most 15 minutes)."],
   ["The page loads for a long time", "The server is waking up after inactivity.", "Wait up to a minute."],
-  ["Phone and computer show different data", "Synchronization did not run, or there is a conflict.", "Check the [[Synchronizace]] indicator, create a backup and resolve the conflict."]
+  ["Phone and computer show different data", "Synchronization did not run, or there is a conflict.", "Check the coloured dot on the [[Účet]] card (click it to open the synchronization check), create a backup and resolve the conflict."]
  ]],
  ["p", "If nothing above solves the problem, write to the address given in the chapter [Legal notice and contact](%ROOT%pravni/?lang=%LANG%)."]
 ]},
@@ -83,7 +83,7 @@ de: { title: "Konto, Backups und Fehlerbehebung", lead: "Lokaler und ONLINE-Modu
  ["ol", ["**Registrierung:** Geben Sie E-Mail und Passwort ein. Per E-Mail kommt eine Bestätigungsnachricht. Solange Sie die Adresse nicht bestätigt haben, ist keine Anmeldung möglich. Kommt die Nachricht nicht an, prüfen Sie den Spam-Ordner und lassen Sie eine neue Bestätigungs-E-Mail senden.", "**Anmeldung:** E-Mail und Passwort. Mit „E-Mail merken“ wird die Adresse beim nächsten Mal vorausgefüllt.", "**Passwort vergessen:** Wählen Sie auf dem Anmeldebildschirm den Link „Passwort vergessen?“. Per E-Mail kommt ein Code zum Zurücksetzen des Passworts mit begrenzter Gültigkeit (höchstens 15 Minuten).", "**Passwort oder E-Mail ändern:** unter [[Nastavení]], Bereich Konto und Sicherheit (nur im ONLINE-Modus)."]],
  ["note", "info", "Lokale Daten und ein neues Konto", "Wenn Sie sich auf einem Computer mit lokalen Daten bei einem neuen ONLINE-Konto anmelden, fragt die App, ob die lokalen Daten in das Konto übertragen werden sollen. Die Übertragung ist geschützt: Enthält das neue Konto bereits Daten, überschreibt die App nichts."],
  ["h2", "synchronizace", "Synchronisierung Computer ↔ Handy"],
- ["ul", ["Im ONLINE-Modus werden Änderungen an den Server gesendet und von den anderen Geräten übernommen. Computer und Handy arbeiten daher stets mit einer gemeinsamen Datenbank.", "Den Status sehen Sie oben rechts bei [[Synchronizace]] und [[Účet]].", "Konnte ein Gerät nach einer Änderung nicht sofort synchronisieren, zeigt die App an, dass die lokale Änderung auf das Senden wartet."]],
+ ["ul", ["Im ONLINE-Modus werden Änderungen an den Server gesendet und von den anderen Geräten übernommen. Computer und Handy arbeiten daher stets mit einer gemeinsamen Datenbank.", "Den Status sehen Sie oben rechts auf der Karte [[Účet]] – farbiger Punkt: grün = synchronisiert, blau = läuft, orange = keine Verbindung, rot = Fehler.", "Konnte ein Gerät nach einer Änderung nicht sofort synchronisieren, zeigt die App an, dass die lokale Änderung auf das Senden wartet."]],
  ["note", "warn", "Datenkonflikt", "Wurden Daten an zwei Stellen gleichzeitig geändert, **überschreibt die App nichts automatisch** und meldet einen Konflikt. Erstellen Sie zuerst ein Backup und entscheiden Sie dann, welche Datenbank behalten wird."],
  ["h2", "zalohy", "Backups"],
  ["p", "Unter [[Nastavení]], Bereich Sicherung und Wiederherstellung, finden Sie:"],
@@ -101,7 +101,7 @@ de: { title: "Konto, Backups und Fehlerbehebung", lead: "Lokaler und ONLINE-Modu
   ["Anmeldung nicht möglich, E-Mail nicht angekommen", "Die Adresse wurde nicht bestätigt oder die Nachricht landete im Spam.", "Prüfen Sie den Spam-Ordner und lassen Sie eine neue Bestätigungs-E-Mail senden."],
   ["Passwort vergessen", "–", "Nutzen Sie „Passwort vergessen?“ und geben Sie den Code aus der E-Mail ein (höchstens 15 Minuten gültig)."],
   ["Die Seite lädt lange", "Der Server wacht nach Inaktivität auf.", "Warten Sie bis zu einer Minute."],
-  ["Handy und Computer zeigen unterschiedliche Daten", "Die Synchronisierung lief nicht, oder es gibt einen Konflikt.", "Prüfen Sie die Anzeige [[Synchronizace]], erstellen Sie ein Backup und lösen Sie den Konflikt."]
+  ["Handy und Computer zeigen unterschiedliche Daten", "Die Synchronisierung lief nicht, oder es gibt einen Konflikt.", "Prüfen Sie den farbigen Punkt auf der Karte [[Účet]] (ein Klick öffnet die Synchronisierungsprüfung), erstellen Sie ein Backup und lösen Sie den Konflikt."]
  ]],
  ["p", "Löst nichts davon das Problem, schreiben Sie an die Adresse im Kapitel [Rechtliche Hinweise und Kontakt](%ROOT%pravni/?lang=%LANG%)."]
 ]},
@@ -118,7 +118,7 @@ fr: { title: "Compte, sauvegardes et dépannage", lead: "Mode local et EN LIGNE,
  ["ol", ["**Inscription :** saisissez un e-mail et un mot de passe. Un message de vérification arrive par e-mail. Tant que l’adresse n’est pas vérifiée, la connexion est impossible. Si le message n’arrive pas, vérifiez le dossier des indésirables et faites envoyer un nouvel e-mail de vérification.", "**Connexion :** e-mail et mot de passe. Avec « Mémoriser l’e-mail », l’adresse est préremplie la fois suivante.", "**Mot de passe oublié :** sur l’écran de connexion, choisissez le lien « Mot de passe oublié ? ». Un code de réinitialisation à validité limitée (15 minutes au plus) arrive par e-mail.", "**Changer le mot de passe ou l’e-mail :** dans [[Nastavení]], section Compte et sécurité (mode EN LIGNE uniquement)."]],
  ["note", "info", "Données locales et nouveau compte", "Si, sur un ordinateur contenant des données locales, vous vous connectez à un nouveau compte EN LIGNE, l’application demande s’il faut transférer les données locales dans le compte. Le transfert est protégé : si le nouveau compte contient déjà des données, l’application n’écrase rien."],
  ["h2", "synchronizace", "Synchronisation ordinateur ↔ téléphone"],
- ["ul", ["En mode EN LIGNE, les modifications sont envoyées au serveur et les autres appareils les récupèrent. L’ordinateur et le téléphone travaillent donc toujours avec une base commune.", "Vous voyez l’état en haut à droite, à côté de [[Synchronizace]] et [[Účet]].", "Si un appareil n’a pas pu se synchroniser tout de suite après une modification, l’application indique que la modification locale attend d’être envoyée."]],
+ ["ul", ["En mode EN LIGNE, les modifications sont envoyées au serveur et les autres appareils les récupèrent. L’ordinateur et le téléphone travaillent donc toujours avec une base commune.", "Vous voyez l’état en haut à droite sur la carte [[Účet]] – point coloré : vert = synchronisé, bleu = en cours, orange = pas de connexion, rouge = erreur.", "Si un appareil n’a pas pu se synchroniser tout de suite après une modification, l’application indique que la modification locale attend d’être envoyée."]],
  ["note", "warn", "Conflit de données", "Lorsque des données ont été modifiées à deux endroits en même temps, l’application **n’écrase rien automatiquement** et signale un conflit. Créez d’abord une sauvegarde, puis décidez quelle base conserver."],
  ["h2", "zalohy", "Sauvegardes"],
  ["p", "Dans [[Nastavení]], section Sauvegarde et restauration, vous trouvez :"],
@@ -136,7 +136,7 @@ fr: { title: "Compte, sauvegardes et dépannage", lead: "Mode local et EN LIGNE,
   ["Connexion impossible, l’e-mail n’est pas arrivé", "L’adresse n’a pas été vérifiée ou le message est dans les indésirables.", "Vérifiez les indésirables et faites envoyer un nouvel e-mail de vérification."],
   ["Mot de passe oublié", "–", "Utilisez « Mot de passe oublié ? » et saisissez le code reçu par e-mail (valable 15 minutes au plus)."],
   ["La page met longtemps à charger", "Le serveur se réveille après une période d’inactivité.", "Patientez jusqu’à une minute."],
-  ["Le téléphone et l’ordinateur affichent des données différentes", "La synchronisation n’a pas eu lieu, ou il y a un conflit.", "Vérifiez l’indicateur [[Synchronizace]], créez une sauvegarde et résolvez le conflit."]
+  ["Le téléphone et l’ordinateur affichent des données différentes", "La synchronisation n’a pas eu lieu, ou il y a un conflit.", "Vérifiez le point coloré sur la carte [[Účet]] (un clic ouvre la vérification de la synchronisation), créez une sauvegarde et résolvez le conflit."]
  ]],
  ["p", "Si rien de ce qui précède ne résout le problème, écrivez à l’adresse indiquée dans le chapitre [Mentions légales et contact](%ROOT%pravni/?lang=%LANG%)."]
 ]},
@@ -153,7 +153,7 @@ pl: { title: "Konto, kopie zapasowe i rozwiązywanie problemów", lead: "Tryb lo
  ["ol", ["**Rejestracja:** wpisz e-mail i hasło. Na e-mail przyjdzie wiadomość weryfikacyjna. Dopóki nie zweryfikujesz adresu, nie można się zalogować. Jeśli wiadomość nie przyszła, sprawdź folder spam i zleć wysłanie nowego e-maila weryfikacyjnego.", "**Logowanie:** e-mail i hasło. Opcja „Zapamiętaj e-mail” wstępnie wypełni adres następnym razem.", "**Nie pamiętasz hasła:** na ekranie logowania wybierz link „Nie pamiętasz hasła?”. Na e-mail przyjdzie kod do zresetowania hasła o ograniczonej ważności (najwyżej 15 minut).", "**Zmiana hasła lub e-maila:** w [[Nastavení]], sekcja Konto i bezpieczeństwo (tylko w trybie ONLINE)."]],
  ["note", "info", "Dane lokalne i nowe konto", "Jeśli na komputerze z danymi lokalnymi zalogujesz się do nowego konta ONLINE, aplikacja zapyta, czy przenieść dane lokalne do konta. Przeniesienie jest zabezpieczone: jeśli nowe konto zawiera już dane, aplikacja niczego nie nadpisze."],
  ["h2", "synchronizace", "Synchronizacja komputer ↔ telefon"],
- ["ul", ["W trybie ONLINE zmiany są wysyłane na serwer, a pozostałe urządzenia je przejmują. Komputer i telefon zawsze pracują więc na jednej wspólnej bazie.", "Stan widzisz w prawym górnym rogu przy [[Synchronizace]] i [[Účet]].", "Jeśli urządzenie nie zdołało zsynchronizować się od razu po zmianie, aplikacja pokaże, że lokalna zmiana czeka na wysłanie."]],
+ ["ul", ["W trybie ONLINE zmiany są wysyłane na serwer, a pozostałe urządzenia je przejmują. Komputer i telefon zawsze pracują więc na jednej wspólnej bazie.", "Stan widzisz w prawym górnym rogu na karcie [[Účet]] – kolorowa kropka: zielona = zsynchronizowano, niebieska = w toku, pomarańczowa = brak połączenia, czerwona = błąd.", "Jeśli urządzenie nie zdołało zsynchronizować się od razu po zmianie, aplikacja pokaże, że lokalna zmiana czeka na wysłanie."]],
  ["note", "warn", "Konflikt danych", "Gdy dane zostały zmienione w dwóch miejscach jednocześnie, aplikacja **niczego automatycznie nie nadpisuje** i zgłasza konflikt. Najpierw utwórz kopię zapasową, a potem zdecyduj, którą bazę zachować."],
  ["h2", "zalohy", "Kopie zapasowe"],
  ["p", "W [[Nastavení]], w sekcji Kopia zapasowa i przywracanie, znajdziesz:"],
@@ -171,7 +171,7 @@ pl: { title: "Konto, kopie zapasowe i rozwiązywanie problemów", lead: "Tryb lo
   ["Nie można się zalogować, e-mail nie dotarł", "Adres nie został zweryfikowany albo wiadomość trafiła do spamu.", "Sprawdź folder spam i zleć wysłanie nowego e-maila weryfikacyjnego."],
   ["Nie pamiętasz hasła", "–", "Użyj „Nie pamiętasz hasła?” i wpisz kod z e-maila (ważny najwyżej 15 minut)."],
   ["Strona długo się wczytuje", "Serwer budzi się po okresie bezczynności.", "Poczekaj do minuty."],
-  ["Telefon i komputer pokazują różne dane", "Synchronizacja nie nastąpiła albo wystąpił konflikt.", "Sprawdź wskaźnik [[Synchronizace]], utwórz kopię zapasową i rozwiąż konflikt."]
+  ["Telefon i komputer pokazują różne dane", "Synchronizacja nie nastąpiła albo wystąpił konflikt.", "Sprawdź kolorową kropkę na karcie [[Účet]] (kliknięcie otwiera kontrolę synchronizacji), utwórz kopię zapasową i rozwiąż konflikt."]
  ]],
  ["p", "Jeśli nic z powyższego nie rozwiąże problemu, napisz na adres podany w rozdziale [Informacje prawne i kontakt](%ROOT%pravni/?lang=%LANG%)."]
 ]},
@@ -188,7 +188,7 @@ es: { title: "Cuenta, copias de seguridad y solución de problemas", lead: "Modo
  ["ol", ["**Registro:** introduce un correo y una contraseña. Llega un mensaje de verificación por correo. Mientras no verifiques la dirección no puedes iniciar sesión. Si el mensaje no llega, revisa la carpeta de spam y pide que se envíe un nuevo correo de verificación.", "**Inicio de sesión:** correo y contraseña. Con «Recordar correo», la dirección se rellena la próxima vez.", "**Contraseña olvidada:** en la pantalla de inicio de sesión elige el enlace «¿Olvidaste tu contraseña?». Llega por correo un código de restablecimiento con validez limitada (15 minutos como máximo).", "**Cambiar la contraseña o el correo:** en [[Nastavení]], sección Cuenta y seguridad (solo en modo ONLINE)."]],
  ["note", "info", "Datos locales y una cuenta nueva", "Si en un ordenador con datos locales inicias sesión en una cuenta ONLINE nueva, la aplicación pregunta si se deben pasar los datos locales a la cuenta. El traspaso está protegido: si la cuenta nueva ya contiene datos, la aplicación no sobrescribe nada."],
  ["h2", "synchronizace", "Sincronización ordenador ↔ móvil"],
- ["ul", ["En modo ONLINE los cambios se envían al servidor y los demás dispositivos los recogen. Ordenador y móvil trabajan así siempre con una base de datos común.", "Ves el estado arriba a la derecha, junto a [[Synchronizace]] y [[Účet]].", "Si un dispositivo no pudo sincronizarse enseguida tras un cambio, la aplicación indica que el cambio local está pendiente de envío."]],
+ ["ul", ["En modo ONLINE los cambios se envían al servidor y los demás dispositivos los recogen. Ordenador y móvil trabajan así siempre con una base de datos común.", "Ves el estado arriba a la derecha en la tarjeta [[Účet]]: punto de color verde = sincronizado, azul = en curso, naranja = sin conexión, rojo = error.", "Si un dispositivo no pudo sincronizarse enseguida tras un cambio, la aplicación indica que el cambio local está pendiente de envío."]],
  ["note", "warn", "Conflicto de datos", "Cuando los datos se cambiaron en dos sitios a la vez, la aplicación **no sobrescribe nada automáticamente** y avisa de un conflicto. Primero crea una copia de seguridad y luego decide qué base de datos conservar."],
  ["h2", "zalohy", "Copias de seguridad"],
  ["p", "En [[Nastavení]], sección Copia de seguridad y restauración, encontrarás:"],
@@ -206,7 +206,7 @@ es: { title: "Cuenta, copias de seguridad y solución de problemas", lead: "Modo
   ["No se puede iniciar sesión, el correo no llegó", "La dirección no se verificó o el mensaje cayó en el spam.", "Revisa el spam y pide que se envíe un nuevo correo de verificación."],
   ["Contraseña olvidada", "–", "Usa «¿Olvidaste tu contraseña?» e introduce el código del correo (válido 15 minutos como máximo)."],
   ["La página tarda mucho en cargar", "El servidor se despierta tras un período de inactividad.", "Espera hasta un minuto."],
-  ["El móvil y el ordenador muestran datos distintos", "No se sincronizó, o hay un conflicto.", "Revisa el indicador [[Synchronizace]], crea una copia de seguridad y resuelve el conflicto."]
+  ["El móvil y el ordenador muestran datos distintos", "No se sincronizó, o hay un conflicto.", "Revisa el punto de color en la tarjeta [[Účet]] (al hacer clic se abre la comprobación de sincronización), crea una copia de seguridad y resuelve el conflicto."]
  ]],
  ["p", "Si nada de lo anterior resuelve el problema, escribe a la dirección indicada en el capítulo [Aviso legal y contacto](%ROOT%pravni/?lang=%LANG%)."]
 ]}

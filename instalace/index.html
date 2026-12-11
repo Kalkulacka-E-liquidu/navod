@@ -20,10 +20,10 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../" aria-label="Kalkulačka E-liquidů 2.6">
+    <a class="brand" href="../" aria-label="Kalkulačka E-liquidů">
       <img src="assets/img/logo-drop.webp" alt="" width="46" height="46">
       <span class="brand-t">Kalkulačka <em>E-liquidů</em></span>
-      <span class="ver">2.6</span>
+      <span class="ver" id="navodVer">2.7.1</span>
     </a>
     <div class="guide-lab">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
@@ -88,5 +88,7 @@
 <noscript><p class="nojs">Pro zobrazení průvodce zapněte JavaScript. / Please enable JavaScript to view this guide.</p></noscript>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="../assets/js/version.js"></script>
+<script>(function(){var v=window.NAVOD_VERSION;if(v){var e=document.getElementById("navodVer");if(e)e.textContent=v;}})();</script>
 </body>
 </html>
