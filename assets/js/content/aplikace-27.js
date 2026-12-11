@@ -3,7 +3,7 @@
   var A = window.MAN && window.MAN.aplikace; if (!A) return;
   var P = {   // obrázek → { pořadí bodu (od 1) : text }; bod za koncem seznamu se přidá
     cs: {
-      calc: { 6: "**Tlačítka:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Naplnit lahvičku** a [[Vyčistit recepturu]]. Vpravo je indikátor dostupnosti zásob a případně červené upozornění, že lahvička přeteče.",
+      calc: { 6: "**Tlačítka:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Naplnit lahvičku** a [[Vyčistit recepturu]]. Pod tlačítky je pás hlášek (až tři vedle sebe): dostupnost zásob, upozornění na zaokrouhlení a případně červené upozornění, že lahvička přeteče.",
               7: "**Velikost lahvičky (ml):** objem lahvičky, do které mícháte (výchozí 100 ml). Když se výsledek nevejde, míchání nelze potvrdit. Více v kapitole [Co je nového](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Seznam receptur:** název, aroma, dávkování, nikotin, poměr VG/PG, **cena za 1 ml** podle dnešních cen ve skladu, hodnocení a kolikrát byla namíchána. Řádek vyberete kliknutím." },
       history: { 2: "**Tabulka várek:** datum, receptura, objemy, nikotin, poměr, doba zrání, **cena za 1 ml** a náklad. Řádek vyberete kliknutím.",
@@ -12,7 +12,7 @@
       settings: { 3: "**Aktualizace aplikace** (jen EXE a PORTABLE): stav vpravo nahoře, **Zkontrolovat online** a **Aktualizovat ze souboru**. Postup je v kapitole [Co je nového](%ROOT%novinky/?lang=%LANG%#aktualizace)." }
     },
     en: {
-      calc: { 6: "**Buttons:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Fill the bottle** and [[Vyčistit recepturu]]. On the right is the stock availability indicator and, if needed, a red warning that the bottle will overflow.",
+      calc: { 6: "**Buttons:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Fill the bottle** and [[Vyčistit recepturu]]. Below the buttons is a strip of messages (up to three side by side): stock availability, a rounding notice and, if needed, a red warning that the bottle will overflow.",
               7: "**Bottle size (ml):** the volume of the bottle you mix into (100 ml by default). If the result does not fit, mixing cannot be confirmed. More in the chapter [What’s new](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Recipe list:** name, flavor, dosage, nicotine, VG/PG ratio, **price per 1 ml** at today’s stock prices, rating and how many times it was mixed. Click a row to select it." },
       history: { 2: "**Batch table:** date, recipe, volumes, nicotine, ratio, ripening time, **price per 1 ml** and cost. Click a row to select it.",
@@ -21,7 +21,7 @@
       settings: { 3: "**App updates** (EXE and PORTABLE only): status at the top right, **Check online** and **Update from file**. See the chapter [What’s new](%ROOT%novinky/?lang=%LANG%#aktualizace)." }
     },
     de: {
-      calc: { 6: "**Schaltflächen:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Flasche füllen** und [[Vyčistit recepturu]]. Rechts die Lageranzeige und gegebenenfalls eine rote Warnung, dass die Flasche überläuft.",
+      calc: { 6: "**Schaltflächen:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Flasche füllen** und [[Vyčistit recepturu]]. Unter den Schaltflächen eine Leiste mit Meldungen (bis zu drei nebeneinander): Lageranzeige, Rundungshinweis und gegebenenfalls eine rote Warnung, dass die Flasche überläuft.",
               7: "**Flaschengröße (ml):** Volumen der Flasche, in die Sie mischen (Standard 100 ml). Passt das Ergebnis nicht hinein, kann die Mischung nicht bestätigt werden. Mehr im Kapitel [Neuigkeiten](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Rezeptliste:** Name, Aroma, Dosierung, Nikotin, VG/PG-Verhältnis, **Preis pro 1 ml** zu heutigen Lagerpreisen, Bewertung und wie oft gemischt. Zeile per Klick auswählen." },
       history: { 2: "**Mischungstabelle:** Datum, Rezept, Mengen, Nikotin, Verhältnis, Reifezeit, **Preis pro 1 ml** und Kosten. Zeile per Klick auswählen.",
@@ -30,7 +30,7 @@
       settings: { 3: "**App-Aktualisierung** (nur EXE und PORTABLE): Status oben rechts, **Online prüfen** und **Aus Datei aktualisieren**. Siehe Kapitel [Neuigkeiten](%ROOT%novinky/?lang=%LANG%#aktualizace)." }
     },
     fr: {
-      calc: { 6: "**Boutons :** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Remplir le flacon** et [[Vyčistit recepturu]]. À droite, l’indicateur de stock et, si besoin, un avertissement rouge indiquant que le flacon va déborder.",
+      calc: { 6: "**Boutons :** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Remplir le flacon** et [[Vyčistit recepturu]]. Sous les boutons, une bande de messages (jusqu’à trois côte à côte) : stock disponible, avis d’arrondi et, si besoin, un avertissement rouge indiquant que le flacon va déborder.",
               7: "**Taille du flacon (ml) :** volume du flacon dans lequel vous mélangez (100 ml par défaut). Si le résultat ne tient pas, le mélange ne peut pas être confirmé. Plus d’infos dans [Nouveautés](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Liste des recettes :** nom, arôme, dosage, nicotine, ratio VG/PG, **prix pour 1 ml** aux prix actuels du stock, note et nombre de mélanges. Cliquez sur une ligne pour la sélectionner." },
       history: { 2: "**Tableau des lots :** date, recette, volumes, nicotine, ratio, maturation, **prix pour 1 ml** et coût. Cliquez sur une ligne pour la sélectionner.",
@@ -39,7 +39,7 @@
       settings: { 3: "**Mise à jour de l’application** (EXE et PORTABLE uniquement) : état en haut à droite, **Vérifier en ligne** et **Mettre à jour depuis un fichier**. Voir [Nouveautés](%ROOT%novinky/?lang=%LANG%#aktualizace)." }
     },
     pl: {
-      calc: { 6: "**Przyciski:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Napełnij butelkę** i [[Vyčistit recepturu]]. Po prawej wskaźnik dostępności zapasów i w razie potrzeby czerwone ostrzeżenie, że butelka się przeleje.",
+      calc: { 6: "**Przyciski:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Napełnij butelkę** i [[Vyčistit recepturu]]. Pod przyciskami pasek komunikatów (do trzech obok siebie): dostępność zapasów, informacja o zaokrągleniu i w razie potrzeby czerwone ostrzeżenie, że butelka się przeleje.",
               7: "**Wielkość butelki (ml):** objętość butelki, do której mieszasz (domyślnie 100 ml). Jeśli wynik się nie zmieści, mieszania nie można potwierdzić. Więcej w rozdziale [Nowości](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Lista receptur:** nazwa, aromat, dozowanie, nikotyna, proporcja VG/PG, **cena za 1 ml** według dzisiejszych cen, ocena i ile razy ją zmieszano. Wiersz wybierasz kliknięciem." },
       history: { 2: "**Tabela partii:** data, receptura, objętości, nikotyna, proporcja, leżakowanie, **cena za 1 ml** i koszt. Wiersz wybierasz kliknięciem.",
@@ -48,7 +48,7 @@
       settings: { 3: "**Aktualizacja aplikacji** (tylko EXE i PORTABLE): stan w prawym górnym rogu, **Sprawdź online** i **Aktualizuj z pliku**. Zobacz rozdział [Nowości](%ROOT%novinky/?lang=%LANG%#aktualizace)." }
     },
     es: {
-      calc: { 6: "**Botones:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Llenar el frasco** y [[Vyčistit recepturu]]. A la derecha, el indicador de existencias y, si hace falta, un aviso rojo de que el frasco se desbordará.",
+      calc: { 6: "**Botones:** [[Uložit recepturu]], [[Potvrdit míchání a odečíst sklad]], **Llenar el frasco** y [[Vyčistit recepturu]]. Bajo los botones, una franja de mensajes (hasta tres en fila): existencias, aviso de redondeo y, si hace falta, un aviso rojo de que el frasco se desbordará.",
               7: "**Tamaño del frasco (ml):** volumen del frasco en el que mezclas (100 ml por defecto). Si el resultado no cabe, no se puede confirmar la mezcla. Más en el capítulo [Novedades](%ROOT%novinky/?lang=%LANG%#lahvicka)." },
       recipes: { 1: "**Lista de recetas:** nombre, aroma, dosis, nicotina, proporción VG/PG, **precio por 1 ml** con los precios actuales, valoración y cuántas veces se ha mezclado. Selecciona una fila con un clic." },
       history: { 2: "**Tabla de lotes:** fecha, receta, volúmenes, nicotina, proporción, maduración, **precio por 1 ml** y coste. Selecciona una fila con un clic.",

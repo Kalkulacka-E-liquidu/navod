@@ -283,3 +283,7 @@ figcaption{display:flex;gap:14px;align-items:center;justify-content:space-betwee
 .dl-links .ic{width:18px;height:18px}
 @media(max-width:760px){.dlcards{grid-template-columns:1fr}.dlsec{padding:18px}}
 html.print .dlsec{display:none}
+/* 2.7.2 (bod 17): tlačítka stažení v horní liště, oddělená mezerou od „Otevřít aplikaci“ */
+.top-nav .top-dl-gap{width:14px;flex:none}
+.top-nav .top-dl{white-space:nowrap}
+@media(max-width:1180px){.top-nav .top-dl,.top-nav .top-dl-gap{display:none}}

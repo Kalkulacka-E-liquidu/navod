@@ -127,7 +127,7 @@
     var cur = LANGS.filter(function (l) { return l.code === state.lang; })[0];
     return '<div class="bg" aria-hidden="true"></div><header class="top"><div class="wrap top-in">' +
       '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">' + VERSION + '</span></a>' +
-      '<nav class="top-nav"><a class="btn sm" href="' + ROOT + '?lang=' + state.lang + '">' + gi("book") + "<span>" + esc(L.home) + '</span></a><a class="btn sm primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a></nav>' +
+      '<nav class="top-nav"><a class="btn sm" href="' + ROOT + '?lang=' + state.lang + '">' + gi("book") + "<span>" + esc(L.home) + '</span></a><a class="btn sm primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a>' + topDownloads() + '</nav>' +
       '<div class="right">' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
       '<div class="lang" id="langWrap"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">' + flag(state.lang) + "<span>" + esc(cur.name) + '</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' +
       '<ul class="lang-menu" id="langMenu" role="listbox">' + LANGS.map(function (l) { return '<li role="none"><button role="option" type="button" data-l="' + l.code + '" class="' + (l.code === state.lang ? "sel" : "") + '">' + flag(l.code) + "<span>" + esc(l.name) + "</span></button></li>"; }).join("") + "</ul></div></div></div></header>";
@@ -156,13 +156,22 @@
   }
   /* 2.7.1 (bod 11): karty ke stažení pro Windows – odkazy, verze a velikost z latest.json */
   var RELEASES_URL = "https://github.com/Kalkulacka-E-liquidu/aktualizace/releases/latest";
+  /* 2.7.2 (bod 18): „Všechny verze na GitHubu“ vede na seznam všech vydání */
+  var RELEASES_ALL_URL = "https://github.com/Kalkulacka-E-liquidu/aktualizace/releases";
+  /* 2.7.2 (bod 17): tlačítka stažení i v horní liště (s mezerou za „Otevřít aplikaci“) */
+  function topDownloads() {
+    var D = (hub() || {}).dl; if (!D) return "";
+    setTimeout(loadDownloads, 0);
+    function b(key, ic, label, t) { return '<a class="btn sm top-dl" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener" title="' + esc(t[0]) + '">' + gi("dl") + "<span>" + esc(label) + "</span></a>"; }
+    return '<span class="top-dl-gap" aria-hidden="true"></span>' + b("setup", "win", "Windows", D.setup) + b("portable", "usb", "PORTABLE", D.portable);
+  }
   function downloadSection(H) {
     var D = H.dl; if (!D) return "";
     function card(key, ic, t) {
       return '<a class="dlcard" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener"><span class="dl-ic">' + gi(ic) + '</span><span class="dl-body"><strong>' + esc(t[0]) + "</strong><span>" + esc(t[1]) + '</span><em class="dl-meta">' + esc(D.loading) + '</em></span><span class="dl-btn">' + gi("dl") + "<span>" + esc(D.btn) + "</span></span></a>";
     }
     setTimeout(loadDownloads, 0);
-    return '<section class="dlsec" id="stazeni"><h2 class="sec-h">' + gi("win") + "<span>" + esc(D.title) + '</span></h2><p class="dl-lead">' + esc(D.lead) + '</p><div class="dlcards">' + card("setup", "win", D.setup) + card("portable", "usb", D.portable) + '</div><p class="dl-links"><a href="' + chapUrl("windows") + '">' + gi("book") + esc(D.how) + '</a><a href="' + RELEASES_URL + '" target="_blank" rel="noopener">' + gi("ext") + esc(D.all) + "</a></p></section>";
+    return '<section class="dlsec" id="stazeni"><h2 class="sec-h">' + gi("win") + "<span>" + esc(D.title) + '</span></h2><p class="dl-lead">' + esc(D.lead) + '</p><div class="dlcards">' + card("setup", "win", D.setup) + card("portable", "usb", D.portable) + '</div><p class="dl-links"><a href="' + chapUrl("windows") + '">' + gi("book") + esc(D.how) + '</a><a href="' + RELEASES_ALL_URL + '" target="_blank" rel="noopener">' + gi("ext") + esc(D.all) + "</a></p></section>";
   }
   function loadDownloads() {
     var D = (hub() || {}).dl; if (!D || !document.querySelector("[data-dl]")) return;
@@ -170,8 +179,8 @@
     function paint(d) {
       document.querySelectorAll("[data-dl]").forEach(function (a) {
         var f = d && d.downloads && d.downloads[a.getAttribute("data-dl")], meta = a.querySelector(".dl-meta");
-        if (f && /^https:\/\/github\.com\//.test(f.url)) { a.href = f.url; a.removeAttribute("target"); meta.textContent = D.ver + " " + d.version + " · " + mb(f.size); }
-        else meta.textContent = D.na;
+        if (f && /^https:\/\/github\.com\//.test(f.url)) { a.href = f.url; a.removeAttribute("target"); if (meta) meta.textContent = D.ver + " " + d.version + " · " + mb(f.size); else a.title = a.title.split(" · ")[0] + " · " + D.ver + " " + d.version + " · " + mb(f.size); }
+        else if (meta) meta.textContent = D.na;
       });
     }
     if (newsCache) return paint(newsCache);

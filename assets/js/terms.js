@@ -50,6 +50,7 @@ window.TERMS={
   "Zapsat nákup": "Zapsat nákup",
   "Zobrazit skryté várky": "Zobrazit skryté várky",
   "Záloha databáze": "Záloha databáze",
+  "Záloha a obnova": "Záloha a obnova",
   "Účet": "Účet"
  },
  "en": {
@@ -102,6 +103,7 @@ window.TERMS={
   "Zapsat nákup": "Record purchase",
   "Zobrazit skryté várky": "Show hidden batches",
   "Záloha databáze": "Back up database",
+  "Záloha a obnova": "Backup and restore",
   "Účet": "Account"
  },
  "de": {
@@ -154,6 +156,7 @@ window.TERMS={
   "Zapsat nákup": "Einkauf erfassen",
   "Zobrazit skryté várky": "Ausgeblendete Chargen anzeigen",
   "Záloha databáze": "Datenbank sichern",
+  "Záloha a obnova": "Sicherung und Wiederherstellung",
   "Účet": "Konto"
  },
  "fr": {
@@ -206,6 +209,7 @@ window.TERMS={
   "Zapsat nákup": "Enregistrer un achat",
   "Zobrazit skryté várky": "Afficher les lots masqués",
   "Záloha databáze": "Sauvegarder la base de données",
+  "Záloha a obnova": "Sauvegarde et restauration",
   "Účet": "Compte"
  },
  "pl": {
@@ -258,6 +262,7 @@ window.TERMS={
   "Zapsat nákup": "Zarejestruj zakup",
   "Zobrazit skryté várky": "Pokaż ukryte mieszanki",
   "Záloha databáze": "Utwórz kopię bazy danych",
+  "Záloha a obnova": "Kopia i przywracanie",
   "Účet": "Konto"
  },
  "es": {
@@ -310,6 +315,7 @@ window.TERMS={
   "Zapsat nákup": "Registrar compra",
   "Zobrazit skryté várky": "Mostrar lotes ocultos",
   "Záloha databáze": "Crear copia de seguridad",
+  "Záloha a obnova": "Copia y restauración",
   "Účet": "Cuenta"
  }
 };
