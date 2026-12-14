@@ -127,7 +127,8 @@
     var cur = LANGS.filter(function (l) { return l.code === state.lang; })[0];
     return '<div class="bg" aria-hidden="true"></div><header class="top"><div class="wrap top-in">' +
       '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">' + VERSION + '</span></a>' +
-      '<nav class="top-nav"><a class="btn sm" href="' + ROOT + '?lang=' + state.lang + '">' + gi("book") + "<span>" + esc(L.home) + '</span></a><a class="btn sm primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a>' + topDownloads() + '</nav>' +
+      /* 2.8 (bod 2): horní lišta jen s většími barevnými ikonami – Návod modrá, Otevřít aplikaci zelená, Windows fialová, PORTABLE oranžová */
+      '<nav class="top-nav"><a class="top-ic ic-blue" href="' + ROOT + '?lang=' + state.lang + '" title="' + esc(L.home) + '" aria-label="' + esc(L.home) + '">' + gi("book") + '</a><a class="top-ic ic-green" href="' + APP_URL + '" target="_blank" rel="noopener" title="' + esc(L.open) + '" aria-label="' + esc(L.open) + '">' + gi("ext") + '</a>' + topDownloads() + '</nav>' +
       '<div class="right">' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
       '<div class="lang" id="langWrap"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">' + flag(state.lang) + "<span>" + esc(cur.name) + '</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' +
       '<ul class="lang-menu" id="langMenu" role="listbox">' + LANGS.map(function (l) { return '<li role="none"><button role="option" type="button" data-l="' + l.code + '" class="' + (l.code === state.lang ? "sel" : "") + '">' + flag(l.code) + "<span>" + esc(l.name) + "</span></button></li>"; }).join("") + "</ul></div></div></div></header>";
@@ -162,8 +163,8 @@
   function topDownloads() {
     var D = (hub() || {}).dl; if (!D) return "";
     setTimeout(loadDownloads, 0);
-    function b(key, ic, label, t) { return '<a class="btn sm top-dl" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener" title="' + esc(t[0]) + '">' + gi("dl") + "<span>" + esc(label) + "</span></a>"; }
-    return '<span class="top-dl-gap" aria-hidden="true"></span>' + b("setup", "win", "Windows", D.setup) + b("portable", "usb", "PORTABLE", D.portable);
+    function b(key, ic, cls, t) { return '<a class="top-ic top-dl ' + cls + '" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener" title="' + esc(t[0]) + '" aria-label="' + esc(t[0]) + '">' + gi(ic) + "</a>"; }
+    return '<span class="top-dl-gap" aria-hidden="true"></span>' + b("setup", "win", "ic-violet", D.setup) + b("portable", "usb", "ic-orange", D.portable);
   }
   function downloadSection(H) {
     var D = H.dl; if (!D) return "";
