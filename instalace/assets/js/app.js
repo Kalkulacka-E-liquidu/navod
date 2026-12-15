@@ -234,7 +234,7 @@
     document.title = T.docTitle;
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", T.desc);
     var og = document.querySelector('meta[property="og:title"]'); if (og) og.setAttribute("content", T.docTitle);
-    $("#guideT").textContent = T.guide; $("#guideS").textContent = T.guideSub;
+    topNav(T);
     function nw(x) { return esc(x).replace(/(\S*E-[Ll]iquid\S*)/g, '<span class="nw">$1</span>'); }
     $("#heroTitle").innerHTML = nw(T.heroA) + ' <span class="glow">' + nw(T.heroB) + "</span> " + nw(T.heroC);
     $("#heroSub").textContent = T.heroSub;
@@ -286,6 +286,37 @@
     pl: { back: "← Wróć do poradnika", age: "Wyłącznie dla osób od 18 roku życia.", disc: "Informacje prawne i kontakt" },
     es: { back: "← Volver al manual", age: "Solo para mayores de 18 años.", disc: "Aviso legal y contacto" }
   };
+  /* 2.8.1 (body 8–10): stejná horní lišta jako v návodu – ikony s popisky */
+  var TOP_L = {
+    cs: { home: "Návod", web: "WEB", mob: "Mobil", homeT: "Návod", pdfT: "Stáhnout návod (PDF)", webT: "Otevřít aplikaci", win: "Windows – instalace", port: "Windows – PORTABLE" },
+    en: { home: "Manual", web: "WEB", mob: "Mobile", homeT: "Manual", pdfT: "Download the manual (PDF)", webT: "Open the app", win: "Windows – installer", port: "Windows – PORTABLE" },
+    de: { home: "Anleitung", web: "WEB", mob: "Handy", homeT: "Anleitung", pdfT: "Anleitung herunterladen (PDF)", webT: "App öffnen", win: "Windows – Installation", port: "Windows – PORTABLE" },
+    fr: { home: "Guide", web: "WEB", mob: "Mobile", homeT: "Guide", pdfT: "Télécharger le guide (PDF)", webT: "Ouvrir l’application", win: "Windows – installation", port: "Windows – PORTABLE" },
+    pl: { home: "Poradnik", web: "WEB", mob: "Telefon", homeT: "Poradnik", pdfT: "Pobierz poradnik (PDF)", webT: "Otwórz aplikację", win: "Windows – instalacja", port: "Windows – PORTABLE" },
+    es: { home: "Manual", web: "WEB", mob: "Móvil", homeT: "Manual", pdfT: "Descargar el manual (PDF)", webT: "Abrir la aplicación", win: "Windows – instalación", port: "Windows – PORTABLE" }
+  };
+  var TOP_ICONS = {
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/>',
+    dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    win: '<path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/>',
+    usb: '<rect x="8" y="2.5" width="8" height="6" rx="1"/><path d="M10 5h.01M14 5h.01"/><path d="M6.5 8.5h11v9a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z"/>'
+  };
+  function topNav(T) {
+    var L = TOP_L[state.lang] || TOP_L.cs, REL = "https://github.com/Kalkulacka-E-liquidu/aktualizace/releases/latest";
+    function a(cls, href, k, label, title, ext) {
+      return '<a class="top-ic ' + cls + '" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(title) + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + TOP_ICONS[k] + "</svg><span>" + esc(label) + "</span></a>";
+    }
+    var n = $("#topNav"); if (!n) return;
+    n.innerHTML = a("ic-blue", "../?lang=" + state.lang, "book", L.home, L.homeT) +
+      a("ic-red", "../pdf/navod-" + state.lang + ".pdf", "dl", "PDF", L.pdfT) +
+      '<span class="top-dl-gap" aria-hidden="true"></span>' +
+      a("ic-green", APP_URL, "ext", L.web, L.webT, true) +
+      a("ic-pink cur", "./?lang=" + state.lang, "phone", L.mob, T.guide) +
+      a("ic-violet top-dl", REL, "win", "Windows", L.win, true) +
+      a("ic-orange top-dl", REL, "usb", "PORTABLE", L.port, true);
+  }
   function manualLinks() {
     var L = LEG[state.lang];
     var b = $("#backMan"); if (b) { b.textContent = L.back; b.href = "../?lang=" + state.lang; }

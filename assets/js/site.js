@@ -128,16 +128,16 @@
     return '<div class="bg" aria-hidden="true"></div><header class="top"><div class="wrap top-in">' +
       '<a class="brand" href="' + ROOT + '?lang=' + state.lang + '"><img src="' + ROOT + 'assets/img/logo-drop.webp" alt="" width="46" height="46"><span class="brand-t">Kalkulačka <em>E-liquidů</em></span><span class="ver">' + VERSION + '</span></a>' +
       /* 2.8 (bod 2): horní lišta jen s většími barevnými ikonami – Návod modrá, Otevřít aplikaci zelená, Windows fialová, PORTABLE oranžová */
-      '<nav class="top-nav"><a class="top-ic ic-blue" href="' + ROOT + '?lang=' + state.lang + '" title="' + esc(L.home) + '" aria-label="' + esc(L.home) + '">' + gi("book") + '</a><a class="top-ic ic-green" href="' + APP_URL + '" target="_blank" rel="noopener" title="' + esc(L.open) + '" aria-label="' + esc(L.open) + '">' + gi("ext") + '</a>' + topDownloads() + '</nav>' +
-      '<div class="right">' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
+      /* 2.8.1 (body 8, 9): ikony s popisky – Návod, PDF | WEB, Mobil, Windows, PORTABLE; svislé čáry za verzí a před jazykem */
+      '<span class="top-sep" aria-hidden="true"></span>' + topNav() +
+      '<div class="right"><span class="top-sep" aria-hidden="true"></span>' + (CH !== "hub" ? '<button class="menu-btn" id="menuBtn" type="button" aria-label="' + esc(L.menu) + '"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' : "") +
       '<div class="lang" id="langWrap"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">' + flag(state.lang) + "<span>" + esc(cur.name) + '</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' +
       '<ul class="lang-menu" id="langMenu" role="listbox">' + LANGS.map(function (l) { return '<li role="none"><button role="option" type="button" data-l="' + l.code + '" class="' + (l.code === state.lang ? "sel" : "") + '">' + flag(l.code) + "<span>" + esc(l.name) + "</span></button></li>"; }).join("") + "</ul></div></div></div></header>";
   }
   function footer() {
     var L = S[state.lang];
     return '<footer><div class="wrap fgrid"><div class="fage"><div class="age-badge" aria-hidden="true">18+</div><div><p><strong>' + esc(L.age) + "</strong></p><p>" + esc(L.discT) + '</p><p><a class="btn sm" href="' + chapUrl("pravni") + '">' + gi("legal") + "<span>" + esc(L.disc) + '</span></a></p></div></div>' +
-      '<div class="fcontact"><div class="mailcard">' + gi("mail") + '<div><small>' + esc(L.contact) + '</small><a class="mailto" data-m="1"></a></div></div><div class="fbtns"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a>' +
-      '<a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a></div></div></div></footer>";
+      '<div class="fcontact"><div class="mailcard mailcard-big">' + gi("mail") + '<div><small>' + esc(L.contact) + '</small><a class="mailto" data-m="1"></a></div></div></div></div></footer>';
   }
   function renderHub() {
     var H = hub(), L = S[state.lang], cs = chapters(), inst = cs.filter(function (x) { return x[0] === "instalace"; })[0];
@@ -147,7 +147,8 @@
     return '<main class="wrap"><section class="hero hub-hero"><div class="hero-txt"><div class="eyebrow">' + inline(H.eyebrow) + "</div><h1>" + inline(H.title) + '</h1><p class="lead">' + inline(H.lead) + "</p>" +
       '<div class="quick"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a><a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a>" + (inst ? '<a class="btn" href="' + chapUrl("instalace") + '">' + gi("phone") + "<span>" + inline(inst[1]) + "</span></a>" : "") + "</div></div>" +
       '<div class="hero-art" aria-hidden="true"><img src="' + ROOT + 'assets/img/logo-hero.webp" alt="" width="300" height="300"></div></section>' +
-      '<div class="notice slim">' + svg("warn") + "<div><b>" + inline(H.notice[0]) + "</b> " + inline(H.notice[1]) + "</div></div>" + downloadSection(H) +
+      /* 2.8.1 (bod 12): žlutý rámeček 18+ odstraněn – stačí kapitola Právní upozornění a karta 18+ v patičce */
+      downloadSection(H) +
       '<div class="paths">' + pcard("b1", chapUrl("zaklady"), "flask", H.p1) + pcard("b2", chapUrl("rychly-start"), "bolt", H.p2) + "</div>" +
       '<h2 class="sec-h">' + inline(H.contentsTitle) + '</h2><div class="cards">' + cs.map(function (c, i) {
         var m = chm(c[0]);
@@ -160,11 +161,29 @@
   /* 2.7.2 (bod 18): „Všechny verze na GitHubu“ vede na seznam všech vydání */
   var RELEASES_ALL_URL = "https://github.com/Kalkulacka-E-liquidu/aktualizace/releases";
   /* 2.7.2 (bod 17): tlačítka stažení i v horní liště (s mezerou za „Otevřít aplikaci“) */
+  var TOP_L = {
+    cs: { home: "Návod", web: "WEB", mob: "Mobil" }, en: { home: "Manual", web: "WEB", mob: "Mobile" },
+    de: { home: "Anleitung", web: "WEB", mob: "Handy" }, fr: { home: "Guide", web: "WEB", mob: "Mobile" },
+    pl: { home: "Poradnik", web: "WEB", mob: "Telefon" }, es: { home: "Manual", web: "WEB", mob: "Móvil" }
+  };
+  function topNav() {
+    var L = S[state.lang], T = TOP_L[state.lang] || TOP_L.cs;
+    var inst = (chapters() || []).filter(function (x) { return x[0] === "instalace"; })[0];
+    function a(cls, href, ic, label, title, ext) {
+      return '<a class="top-ic ' + cls + '" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(title) + '">' + gi(ic) + "<span>" + esc(label) + "</span></a>";
+    }
+    return '<nav class="top-nav">' + a("ic-blue", ROOT + "?lang=" + state.lang, "book", T.home, L.home) +
+      a("ic-red", ROOT + "pdf/navod-" + state.lang + ".pdf", "dl", "PDF", L.pdf) +
+      '<span class="top-dl-gap" aria-hidden="true"></span>' +
+      a("ic-green", APP_URL, "ext", T.web, L.open, true) +
+      a("ic-pink top-mob", chapUrl("instalace"), "phone", T.mob, inst ? inst[1] : T.mob) +
+      topDownloads() + "</nav>";
+  }
   function topDownloads() {
     var D = (hub() || {}).dl; if (!D) return "";
     setTimeout(loadDownloads, 0);
-    function b(key, ic, cls, t) { return '<a class="top-ic top-dl ' + cls + '" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener" title="' + esc(t[0]) + '" aria-label="' + esc(t[0]) + '">' + gi(ic) + "</a>"; }
-    return '<span class="top-dl-gap" aria-hidden="true"></span>' + b("setup", "win", "ic-violet", D.setup) + b("portable", "usb", "ic-orange", D.portable);
+    function b(key, ic, cls, t) { return '<a class="top-ic top-dl ' + cls + '" data-dl="' + key + '" href="' + RELEASES_URL + '" target="_blank" rel="noopener" title="' + esc(t[0]) + '">' + gi(ic) + "<span>" + (key === "setup" ? "Windows" : "PORTABLE") + "</span></a>"; }
+    return b("setup", "win", "ic-violet", D.setup) + b("portable", "usb", "ic-orange", D.portable);
   }
   function downloadSection(H) {
     var D = H.dl; if (!D) return "";

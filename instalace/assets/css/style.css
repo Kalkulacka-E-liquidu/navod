@@ -140,3 +140,20 @@ b.url{color:var(--cyan);overflow-wrap:anywhere}
 .btn.back{display:inline-flex;height:44px;padding:0 18px;font-size:15px;font-weight:700;color:#fff;border:1.5px solid rgba(25,211,255,.55);border-radius:14px;background:linear-gradient(180deg,rgba(14,50,96,.7),rgba(4,24,52,.85))}.btn.back:hover{border-color:var(--cyan);color:#fff}
 @media (max-width:640px){.ver{min-width:50px;height:32px;font-size:17px;padding:0 10px 1px 8px}.brand img{height:40px;width:40px}}
 @media (max-width:420px){.ver{display:none}}
+/* 2.8.1 (body 8–10): horní lišta s ikonami jako v návodu */
+.top-in{gap:14px}
+.top-sep{width:1px;height:40px;flex:none;background:var(--line)}
+.top-sep-r{margin-left:auto}
+.lang{margin-left:0}
+.top-nav{display:flex;gap:10px;align-items:center}
+.top-nav .top-ic{--ic:#4cc7ff;min-width:62px;height:56px;padding:5px 8px 4px;flex:none;display:grid;grid-template-rows:1fr auto;gap:2px;place-items:center;border-radius:14px;text-decoration:none;color:var(--ic);border:1.5px solid color-mix(in srgb,var(--ic) 60%,transparent);background:color-mix(in srgb,var(--ic) 14%,rgba(8,20,40,.7));box-shadow:0 0 16px color-mix(in srgb,var(--ic) 22%,transparent);transition:transform .15s,box-shadow .15s,background .15s}
+.top-nav .top-ic .ic{width:23px;height:23px;align-self:end;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top-nav .top-ic span{font-size:11px;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:.2px}
+.top-nav .top-ic:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ic) 26%,rgba(8,20,40,.7));box-shadow:0 0 22px color-mix(in srgb,var(--ic) 45%,transparent)}
+.top-nav .ic-blue{--ic:#3aa6ff}.top-nav .ic-green{--ic:#2fd58e}.top-nav .ic-violet{--ic:#a77bff}.top-nav .ic-orange{--ic:#ffa53a}.top-nav .ic-red{--ic:#ff5b5b}.top-nav .ic-pink{--ic:#ff6fb5}
+.top-nav .top-dl-gap{width:12px}
+@media(max-width:980px){.top-in>.top-sep{display:none}}
+@media(max-width:600px){.brand-t{display:none}.top-nav{gap:6px}.top-nav .top-dl,.top-nav .top-dl-gap{display:none}.top-nav .top-dl-gap{display:block;width:4px}.top-nav .top-dl{display:none}}
+@media(max-width:520px){.top-in{gap:8px}.top-nav{gap:5px}.top-nav .top-ic{min-width:44px;height:48px;padding:4px 3px 3px}.top-nav .top-ic .ic{width:19px;height:19px}.top-nav .top-ic span{font-size:9.5px}.lang-btn{padding:0 6px 0 8px;gap:5px}}
+@media(max-width:420px){.ver{display:none}}
+@media(max-width:600px){.lang-btn>span{display:none}}
