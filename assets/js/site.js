@@ -145,16 +145,15 @@
       return '<a class="path ' + cls + '" href="' + href + '"><span class="p-ic">' + gi(ic) + '</span><strong>' + inline(p[0]) + "</strong><span class=\"p-d\">" + inline(p[1]) + '</span><span class="p-go">' + inline(p[2]) + gi("arrow") + "</span></a>";
     }
     return '<main class="wrap"><section class="hero hub-hero"><div class="hero-txt"><div class="eyebrow">' + inline(H.eyebrow) + "</div><h1>" + inline(H.title) + '</h1><p class="lead">' + inline(H.lead) + "</p>" +
-      '<div class="quick"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a><a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a>" + (inst ? '<a class="btn" href="' + chapUrl("instalace") + '">' + gi("phone") + "<span>" + inline(inst[1]) + "</span></a>" : "") + "</div></div>" +
+      '<div class="quick"><a class="btn primary" href="' + APP_URL + '" target="_blank" rel="noopener">' + gi("ext") + "<span>" + esc(L.open) + '</span></a><a class="btn" href="' + ROOT + "pdf/navod-" + state.lang + '.pdf">' + gi("dl") + "<span>" + esc(L.pdf) + "</span></a>" + "" + "</div></div>" +
       '<div class="hero-art" aria-hidden="true"><img src="' + ROOT + 'assets/img/logo-hero.webp" alt="" width="300" height="300"></div></section>' +
-      /* 2.8.1 (bod 12): žlutý rámeček 18+ odstraněn – stačí kapitola Právní upozornění a karta 18+ v patičce */
-      downloadSection(H) +
+      /* 2.8.1 (bod 12): žlutý rámeček 18+ odstraněn; doplnění 2.8.1: sekce Stáhnout pro Windows je dole nad patičkou */
       '<div class="paths">' + pcard("b1", chapUrl("zaklady"), "flask", H.p1) + pcard("b2", chapUrl("rychly-start"), "bolt", H.p2) + "</div>" +
       '<h2 class="sec-h">' + inline(H.contentsTitle) + '</h2><div class="cards">' + cs.map(function (c, i) {
         var m = chm(c[0]);
         return '<a class="card" style="--cc:' + m.c + '" href="' + chapUrl(c[0]) + '"><span class="c-vis' + (m.p ? " has-img" : "") + '">' + (m.p ? '<img src="' + img(m.p) + '" alt="" loading="lazy">' : "") + '<span class="c-ic">' + gi(m.i) + '</span><span class="n">' + (i + 1) + '</span></span><span class="c-body"><strong>' + inline(c[1]) + "</strong><span>" + inline(c[2]) + '</span><em class="c-go">' + esc(L.read) + gi("arrow") + "</em></span></a>";
       }).join("") + "</div>" +
-      (H.extra ? blocks(H.extra) : "") + "</main>";
+      (H.extra ? blocks(H.extra) : "") + '<hr class="hub-sep">' + downloadSection(H) + "</main>";
   }
   /* 2.7.1 (bod 11): karty ke stažení pro Windows – odkazy, verze a velikost z latest.json */
   var RELEASES_URL = "https://github.com/Kalkulacka-E-liquidu/aktualizace/releases/latest";

@@ -323,3 +323,10 @@ html.print .dlsec{display:none}
 .mailcard-big a{font-size:22px}
 @media (max-width:640px){.mailcard-big a{font-size:17px}.mailcard-big .ic{width:54px;height:54px;padding:12px}}
 @media print{.mailcard-big{flex-direction:row;text-align:left}.fcontact{align-items:flex-start}}
+/* doplnění 2.8.1: čára mezi kapitolami a sekcí Stáhnout pro Windows (přes celou šířku jako nad patičkou) */
+.hub-sep{border:0;border-top:1px solid var(--line);width:100vw;margin:56px 0 40px calc(50% - 50vw)}
+/* doplnění 2.8.1: ikony uprostřed mezi svislými čarami, větší mezera mezi PDF a WEB */
+.top-in>.top-nav{flex:1;justify-content:center}
+.top-nav .top-dl-gap{width:28px}
+@media(max-width:600px){.top-nav .top-dl-gap{width:8px}}
+@media(max-width:420px){.top-nav .top-dl-gap{width:4px}}

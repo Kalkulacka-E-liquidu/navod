@@ -157,3 +157,9 @@ b.url{color:var(--cyan);overflow-wrap:anywhere}
 @media(max-width:520px){.top-in{gap:8px}.top-nav{gap:5px}.top-nav .top-ic{min-width:44px;height:48px;padding:4px 3px 3px}.top-nav .top-ic .ic{width:19px;height:19px}.top-nav .top-ic span{font-size:9.5px}.lang-btn{padding:0 6px 0 8px;gap:5px}}
 @media(max-width:420px){.ver{display:none}}
 @media(max-width:600px){.lang-btn>span{display:none}}
+/* doplnění 2.8.1: ikony uprostřed mezi čarami, větší mezera mezi PDF a WEB */
+.top-nav{flex:1;justify-content:center}
+.top-sep-r{margin-left:0}
+.top-nav .top-dl-gap{width:28px}
+@media(max-width:600px){.top-nav .top-dl-gap{display:block;width:8px}}
+@media(max-width:420px){.top-nav .top-dl-gap{width:4px}}
