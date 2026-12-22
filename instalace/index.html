@@ -89,5 +89,21 @@
 <script src="assets/js/app.js"></script>
 <script src="../assets/js/version.js"></script>
 <script>(function(){var v=window.NAVOD_VERSION;if(v){var e=document.getElementById("navodVer");if(e)e.textContent=v;}})();</script>
+<script>/* 2.9.4: informační cookie lišta (bez souhlasu) */(function(){
+  var CK={cs:{t:"Tento návod používá pouze nezbytné místní úložiště prohlížeče (např. uloženou volbu jazyka). Nepoužíváme sledovací cookies ani reklamu.",b:"Rozumím"},
+    en:{t:"This guide uses only essential local browser storage (such as your saved language choice). We do not use tracking cookies or advertising.",b:"I understand"},
+    de:{t:"Diese Anleitung verwendet nur notwendigen lokalen Browserspeicher (z. B. die gespeicherte Sprachwahl). Wir verwenden keine Tracking-Cookies und keine Werbung.",b:"Verstanden"},
+    fr:{t:"Ce guide n’utilise que le stockage local essentiel du navigateur (par ex. votre choix de langue). Nous n’utilisons ni cookies de suivi ni publicité.",b:"J’ai compris"},
+    pl:{t:"Ten poradnik używa tylko niezbędnej pamięci lokalnej przeglądarki (np. zapisanego języka). Nie używamy cookies śledzących ani reklam.",b:"Rozumiem"},
+    es:{t:"Esta guía solo usa el almacenamiento local esencial del navegador (como tu idioma guardado). No usamos cookies de seguimiento ni publicidad.",b:"Entendido"}};
+  try{if(localStorage.getItem("man-cookies-ok")==="1")return;}catch(e){}
+  var lang="cs";try{var s=localStorage.getItem("man-lang")||localStorage.getItem("guide-lang");if(s&&CK[s])lang=s;else{var n=(navigator.language||"cs").slice(0,2).toLowerCase();if(CK[n])lang=n;}}catch(e){}
+  var c=CK[lang]||CK.cs;
+  var bar=document.createElement("div");bar.className="cookie-bar";bar.setAttribute("role","note");
+  bar.innerHTML='<div class="wrap cookie-wrap"><p class="cookie-txt"></p><button type="button" class="btn ghost cookie-ok"></button></div>';
+  bar.querySelector(".cookie-txt").textContent=c.t;var ok=bar.querySelector(".cookie-ok");ok.textContent=c.b;
+  ok.onclick=function(){try{localStorage.setItem("man-cookies-ok","1");}catch(e){}if(bar.parentNode)bar.parentNode.removeChild(bar);};
+  document.body.appendChild(bar);
+})();</script>
 </body>
 </html>

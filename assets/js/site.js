@@ -24,6 +24,33 @@
     es: { menu: "Menú", contents: "En esta página", chapters: "Capítulos", next: "Capítulo siguiente", prev: "Capítulo anterior", home: "Manual", open: "Abrir la aplicación", pdf: "Descargar el manual (PDF)", disc: "Aviso legal", discT: "La calculadora es solo una ayuda. El autor no asume responsabilidad por la forma de mezclar, por daños ni por cálculos erróneos; detalles en el capítulo Aviso legal.", age: "Solo para mayores de 18 años.", contact: "Contacto", top: "Subir", doc: "Calculadora de e-liquids {V} – manual", cover: "Manual de usuario", ver: "Versión {V}", read: "Abrir capítulo", zoom: "Ampliar", tap: "Haz clic en una imagen para ampliarla" }
   };
   Object.keys(S).forEach(function (l) { Object.keys(S[l]).forEach(function (k) { S[l][k] = String(S[l][k]).replace(/\{V\}/g, VERSION); }); });
+  // 2.9.4: informační cookie lišta (bez souhlasu) – na každé stránce včetně Instalace na mobil.
+  var CK = {
+    cs: { t: "Tento návod používá pouze nezbytné místní úložiště prohlížeče (např. uloženou volbu jazyka). Nepoužíváme sledovací cookies ani reklamu.", b: "Rozumím" },
+    en: { t: "This guide uses only essential local browser storage (such as your saved language choice). We do not use tracking cookies or advertising.", b: "I understand" },
+    de: { t: "Diese Anleitung verwendet nur notwendigen lokalen Browserspeicher (z. B. die gespeicherte Sprachwahl). Wir verwenden keine Tracking-Cookies und keine Werbung.", b: "Verstanden" },
+    fr: { t: "Ce guide n’utilise que le stockage local essentiel du navigateur (par ex. votre choix de langue). Nous n’utilisons ni cookies de suivi ni publicité.", b: "J’ai compris" },
+    pl: { t: "Ten poradnik używa tylko niezbędnej pamięci lokalnej przeglądarki (np. zapisanego języka). Nie używamy cookies śledzących ani reklam.", b: "Rozumiem" },
+    es: { t: "Esta guía solo usa el almacenamiento local esencial del navegador (como tu idioma guardado). No usamos cookies de seguimiento ni publicidad.", b: "Entendido" }
+  };
+  var COOKIE_KEY = "man-cookies-ok";
+  function cookieBanner() {
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(COOKIE_KEY) === "1"; } catch (e) { }
+    var el = document.getElementById("cookie-bar");
+    if (dismissed) { if (el) el.parentNode.removeChild(el); return; }
+    var c = CK[state.lang] || CK.cs;
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "cookie-bar"; el.className = "cookie-bar"; el.setAttribute("role", "note");
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<div class="wrap cookie-wrap"><p class="cookie-txt"></p><button type="button" class="btn sm cookie-ok"></button></div>';
+    el.querySelector(".cookie-txt").textContent = c.t;
+    var btn = el.querySelector(".cookie-ok");
+    btn.textContent = c.b;
+    btn.onclick = function () { try { localStorage.setItem(COOKIE_KEY, "1"); } catch (e) { } if (el.parentNode) el.parentNode.removeChild(el); };
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var state = { lang: "cs" };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -251,6 +278,7 @@
     $("#app").innerHTML = (PRINT ? '<div class="bg"></div>' : header()) + body + footer();
     DOC.classList.toggle("print", PRINT);
     fillMail(); bind();
+    if (!PRINT) cookieBanner();
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
   function setLang(l) {

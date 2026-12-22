@@ -330,3 +330,10 @@ html.print .dlsec{display:none}
 .top-nav .top-dl-gap{width:28px}
 @media(max-width:600px){.top-nav .top-dl-gap{width:8px}}
 @media(max-width:420px){.top-nav .top-dl-gap{width:4px}}
+
+/* 2.9.4: informační cookie lišta (bez souhlasu) */
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,11,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.cookie-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.cookie-txt{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1 1 320px;min-width:0}
+.cookie-ok{flex:0 0 auto;white-space:nowrap}
+@media (max-width:620px){.cookie-wrap{justify-content:center}.cookie-ok{width:100%;justify-content:center}}
